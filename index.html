@@ -1,0 +1,3739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>al_witify | Pharmacology</title>
+<style>
+/* =====================================
+   THEME / CSS
+   ===================================== */
+:root {
+  --bg: #F7F1E7;
+  --surface: #FFFBF4;
+  --surface-soft: #F0E6D8;
+  --surface-hover: #F5ECE0;
+  --text: #3D332C;
+  --text-muted: #75685D;
+  --border: #E7DAC9;
+  --border-strong: #D6C4AE;
+  --correct: #63856B;
+  --correct-bg: #EDF4EE;
+  --correct-border: #A8C4AE;
+  --wrong: #B96D60;
+  --wrong-bg: #F9ECEA;
+  --wrong-border: #DFABA2;
+  --accent: #C58F82;
+  --accent-dark: #A96F62;
+  --ai-blue: #2563EB;
+  --ai-blue-shadow: rgba(37, 99, 235, 0.18);
+  --shadow-soft: 0 4px 16px rgba(61, 51, 44, 0.05);
+  --shadow-card: 0 2px 10px rgba(61, 51, 44, 0.04);
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --radius-sm: 9px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Tahoma", "Arial", sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 14px 56px;
+}
+
+/* Brand Header */
+.brand-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-spacer {
+  min-width: 0;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Didot", "Baskerville", "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(2.25rem, 6.4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  direction: ltr;
+  text-align: center;
+  color: #9E6254;
+  background: linear-gradient(135deg, #7C4A3E 0%, #A96F62 52%, #C58F82 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(169, 111, 98, 0.18));
+}
+
+.brand-subject {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-pill-btn.muted {
+  color: var(--text-muted);
+  opacity: 0.82;
+}
+
+/* Section Intro Bar */
+.level-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.level-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.total-badge {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  direction: ltr;
+}
+
+/* Level 1: Doctor Cards */
+.doctor-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doctor-card {
+  width: 100%;
+  text-align: start;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.doctor-card:active {
+  transform: scale(0.985);
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.doctor-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doctor-name {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.doctor-en {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.doctor-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+
+.doctor-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.mini-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--correct);
+  border-radius: 999px;
+  transition: width 0.28s ease;
+}
+
+/* Subpage Navigation Bar (Level 2 & Level 3) */
+.subnav-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: transform 0.13s ease, background-color 0.16s ease;
+}
+
+.nav-btn:active {
+  transform: scale(0.96);
+  background: var(--border);
+}
+
+/* Level 2: Lecture Cards */
+.lecture-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lecture-card {
+  width: 100%;
+  text-align: start;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.lecture-card:active {
+  transform: scale(0.985);
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.lecture-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lecture-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  direction: ltr;
+  text-align: left;
+}
+
+.lecture-status-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lecture-count {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  direction: ltr;
+}
+
+.completed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--correct);
+  background: var(--correct-bg);
+  border: 1px solid var(--correct-border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  direction: ltr;
+}
+
+/* Level 3: Sticky Quiz Header & Progress Bar */
+.quiz-sticky-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 30;
+  background: rgba(255, 251, 244, 0.96);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(61, 51, 44, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-sticky-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-lecture-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text);
+  direction: ltr;
+}
+
+.quiz-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+}
+
+.quiz-counter {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--correct);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Vertical Quiz Feed */
+.quiz-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.question-card.answered-correct {
+  border-color: var(--correct-border);
+}
+
+.question-card.answered-wrong {
+  border-color: var(--wrong-border);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.question-number {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 3px 11px;
+  border-radius: 999px;
+  direction: ltr;
+}
+
+/* Blue Square Badge for AI Questions */
+.ai-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  direction: ltr;
+}
+
+.ai-square-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background-color: var(--ai-blue);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px var(--ai-blue-shadow);
+  user-select: none;
+}
+
+.question-text {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Options List */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: start;
+  unicode-bidi: plaintext;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.option-btn:not(:disabled):active {
+  transform: scale(0.988);
+  border-color: var(--accent);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-label {
+  flex: 1;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.option-icon {
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.option-btn.opt-correct {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.option-btn.opt-wrong {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* Case / Essay Reveal Button & Model Answer */
+.case-reveal-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1.5px solid var(--accent);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.13s ease, background-color 0.18s ease;
+}
+
+.case-reveal-btn:active {
+  transform: scale(0.985);
+}
+
+.case-reveal-btn.revealed {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+  color: var(--correct);
+  cursor: default;
+}
+
+.model-answer-box {
+  background: var(--correct-bg);
+  border: 1px solid var(--correct-border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.model-answer-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--correct);
+  margin-bottom: 6px;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Answer Status & Arabic Explanation */
+.answer-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.status-banner {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.status-banner.is-correct {
+  background: var(--correct-bg);
+  color: var(--correct);
+  border: 1px solid var(--correct-border);
+}
+
+.status-banner.is-wrong {
+  background: var(--wrong-bg);
+  color: var(--wrong);
+  border: 1px solid var(--wrong-border);
+}
+
+.explanation-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  color: var(--text);
+  font-size: 0.97rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Reset Progress Section at Bottom of Feed */
+.reset-section {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.reset-trigger-btn {
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1.5px solid var(--wrong-border);
+  color: var(--wrong);
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.14s ease, background-color 0.18s ease;
+}
+
+.reset-trigger-btn:active {
+  transform: scale(0.97);
+  background: var(--wrong-bg);
+}
+
+/* Confirmation Dialog */
+dialog.cream-dialog {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  padding: 22px 20px;
+  width: min(92vw, 390px);
+  box-shadow: 0 14px 36px rgba(61, 51, 44, 0.18);
+  direction: rtl;
+  text-align: center;
+}
+
+dialog.cream-dialog::backdrop {
+  background: rgba(61, 51, 44, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-message {
+  margin: 0 0 18px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dialog-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 700;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.dialog-btn:active {
+  transform: scale(0.97);
+}
+
+.dialog-btn-cancel {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.dialog-btn-confirm {
+  background: var(--wrong);
+  color: #FFFFFF;
+}
+
+/* Heart Particle Effect */
+.heart-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 9999;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: heartFloat var(--dur, 780ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--x0), var(--y0), 0) scale(0.6) rotate(0deg);
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--x1), var(--y1), 0) scale(1.15) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .heart-particle {
+    display: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+   ===================================== */
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 12px 10px 48px;
+  }
+  .brand-header {
+    padding: 18px 12px;
+  }
+  .brand-name {
+    font-size: 2.05rem;
+  }
+  .doctor-card {
+    padding: 18px 16px;
+  }
+  .doctor-name {
+    font-size: 1.2rem;
+  }
+  .question-card {
+    padding: 15px 13px;
+  }
+  .question-text {
+    font-size: 0.97rem;
+  }
+  .option-btn {
+    padding: 10px 12px;
+    font-size: 0.93rem;
+  }
+  .nav-btn {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Brand Header -->
+  <header class="brand-header">
+    <div class="brand-spacer" aria-hidden="true"></div>
+    <div class="brand-titles">
+      <h1 class="brand-name">al_witify</h1>
+      <p class="brand-subject">Pharmacology</p>
+    </div>
+    <div class="header-controls">
+      <button type="button" id="soundToggleBtn" class="icon-pill-btn" aria-label="Toggle sound effects">
+        <span id="soundIcon" aria-hidden="true">🔊</span>
+        <span id="soundLabel">الصوت</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LEVEL 1: MAIN PAGE -->
+  <main id="viewHome" aria-label="Main Page">
+    <div class="level-intro">
+      <h2 class="level-title">اختر أستاذ المادة</h2>
+      <span id="globalProgressBadge" class="total-badge">0/144</span>
+    </div>
+    <div id="doctorList" class="doctor-grid"></div>
+  </main>
+
+  <!-- LEVEL 2: DOCTOR PAGE -->
+  <section id="viewDoctor" class="hidden" aria-label="Doctor Lectures">
+    <div class="subnav-bar">
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" data-action="go-home">Home</button>
+      </div>
+      <span id="doctorProgressBadge" class="total-badge">0/0</span>
+    </div>
+    <div class="level-intro">
+      <h2 id="selectedDoctorTitle" class="level-title"></h2>
+    </div>
+    <div id="lectureList" class="lecture-grid"></div>
+  </section>
+
+  <!-- LEVEL 3: QUIZ PAGE -->
+  <section id="viewQuiz" class="hidden" aria-label="Lecture Quiz">
+    <div class="quiz-sticky-bar">
+      <div class="quiz-sticky-top">
+        <div class="nav-actions">
+          <button type="button" class="nav-btn" data-action="go-back">← Back</button>
+          <button type="button" class="nav-btn" data-action="go-home">Home</button>
+        </div>
+        <div class="quiz-progress-meta">
+          <span id="quizCompletedBadge" class="completed-pill hidden">✓ Completed</span>
+          <span id="quizCounter" class="quiz-counter">0/0</span>
+        </div>
+      </div>
+      <div class="quiz-info-row">
+        <h2 id="quizLectureTitle" class="quiz-lecture-name"></h2>
+      </div>
+      <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quizProgressBar">
+        <div id="quizProgressFill" class="quiz-progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="quizFeed" class="quiz-feed" aria-live="polite"></div>
+
+    <div class="reset-section">
+      <button type="button" id="openResetDialogBtn" class="reset-trigger-btn">
+        إعادة التقدم إلى الصفر
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- Reset Confirmation Dialog -->
+<dialog id="resetDialog" class="cream-dialog" aria-labelledby="resetDialogMsg">
+  <p id="resetDialogMsg" class="dialog-message">هل تريد بالتأكيد إعادة تقدم هذا القسم إلى الصفر؟</p>
+  <div class="dialog-actions">
+    <button type="button" id="cancelResetBtn" class="dialog-btn dialog-btn-cancel">إلغاء</button>
+    <button type="button" id="confirmResetBtn" class="dialog-btn dialog-btn-confirm">إعادة التقدم</button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================
+   QUIZ DATA
+   ===================================== */
+const DOCTOR_META = [
+  {
+    key: "asmaa",
+    nameAr: "د. أسماء",
+    nameEn: "Dr. Asmaa",
+    lectures: [
+      { key: "cholinergic1", title: "Cholinergic 1" },
+      { key: "cholinergic2", title: "Cholinergic 2" },
+      { key: "cholinergic3", title: "Cholinergic 3" }
+    ]
+  },
+  {
+    key: "sinaa",
+    nameAr: "د. سيناء",
+    nameEn: "Dr. Sinaa",
+    lectures: [
+      { key: "dynamic1", title: "Dynamic 1" },
+      { key: "dynamic2", title: "Dynamic 2" },
+      { key: "parkinson1", title: "Parkinson 1" },
+      { key: "parkinson2", title: "Parkinson 2" }
+    ]
+  },
+  {
+    key: "basim",
+    nameAr: "د. باسم",
+    nameEn: "Dr. Basim",
+    lectures: [
+      { key: "pka", title: "PKA" },
+      { key: "diuretics1", title: "Diuretics 1" },
+      { key: "diuretics2", title: "Diuretics 2" }
+    ]
+  }
+];
+
+const quizData = {
+  "asmaa": {
+    "cholinergic1": [
+      {
+        "id": "asmaa-cholinergic1-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "An experimental drug leaves choline uptake and cytosolic ACh synthesis intact, but reduces the amount of ACh stored in synaptic vesicles. Which drug best explains these findings?",
+        "options": [
+          "A. Hemicholinium",
+          "B. Atropine",
+          "C. Vesamicol",
+          "D. An acetylcholinesterase inhibitor"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: الـ Vesamicol يسد ناقل الـ AC للحويصلات، فالتصنيع يبقى شغال بس الخزن يقل. أما ال Hemicholinium فيمنع دخول الـ choline من البداية."
+      },
+      {
+        "id": "asmaa-cholinergic1-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "An experimental compound blocks only the inhibitory autoreceptor on postganglionic parasympathetic nerve endings. During repeated stimulation, which change is expected relative to control?",
+        "options": [
+          "A. Increased ACh release due to loss of M2-mediated feedback",
+          "B. Decreased ACh release due to loss of M2-mediated facilitation",
+          "C. Increased ACh release due to loss of nicotinic inhibition",
+          "D. Decreased ACh release due to blockade of vesicular ACh uptake"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح : الـ AC يرجع ينشط M2 قبل المشبك حتى يخفّف إفرازه. إذا حجبنا ،M2 نشيل هالفرملة فيزيد الإفراز مقارنة بالسيطرة."
+      },
+      {
+        "id": "asmaa-cholinergic1-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Atropine abolishes ACh-induced salivation in an experiment, but ACh still produces millisecond-scale depolarization at the skeletal neuromuscular junction. Which mechanism explains the response that persists?",
+        "options": [
+          "A. M3 activation of phospholipase C",
+          "B. M2 inhibition of adenylyl cyclase",
+          "C. M1-mediated release of intracellular calcium",
+          "D. Opening of a nicotinic ligand-gated cation channel"
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح الأتروبين يحجب المستقبلات المسكارينية مو النيكوتينية بالـ NM تنفتح قناة النيكوتين، ودخول الصوديوم يسبب إزالة استقطاب سريعة."
+      },
+      {
+        "id": "asmaa-cholinergic1-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "ACh contracts an isolated bladder strip but relaxes an isolated blood vessel with intact endothelium. Which pair of mechanisms best explains these opposite responses?",
+        "options": [
+          "A. Bladder: M2-Gi signaling; vessel: endothelial M3-mediated NO release",
+          "B. Bladder: M3-Gq-IP3 signaling; vessel: endothelial M3-mediated NO release",
+          "C. Bladder: M3-Gq-IP3 signaling; vessel: direct M2-mediated relaxation",
+          "D. Bladder: nicotinic Na+ influx; vessel: endothelial M1-mediated NO release"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح بالمثانة M3 يرفع الكالسيوم عبر IP3 فتنقبض العضلة بالوعاء، M3 موجود على البطانة ويخليها تطلع NO، وهو اللي يرخي العضلة الوعائية."
+      },
+      {
+        "id": "asmaa-cholinergic1-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "In a hypothetical postoperative case, a patient has urinary retention due to poor detrusor contraction, with no mechanical obstruction. Which direct agonist and receptor pairing best matches a cholinesterase-resistant drug with negligible nicotinic activity?",
+        "options": [
+          "A. Methacholine - M3-mediated detrusor contraction",
+          "B. Carbachol purely M3-mediated action",
+          "C. Bethanechol - M3-mediated detrusor contraction",
+          "D. Acetylcholine - M3-mediated detrusor contraction"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح : الـBethanechol يقاوم التحلّل بالـ cholinesterase ويشتغل على المستقبلات المسكارينية. تنشيط M3 يقبض عضلة المثانة، بعكس الـ Carbachol اللي عنده تأثير نيكوتيني هم."
+      },
+      {
+        "id": "asmaa-cholinergic1-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A direct-acting choline ester is poorly hydrolyzed by cholinesterases. It produces miosis and also stimulates epinephrine release from the adrenal medulla in an experimental preparation. Which agent fits both findings?",
+        "options": [
+          "A. Bethanechol",
+          "B. Methacholine",
+          "C. Acetylcholine",
+          "D. Carbachol"
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح: الـ Carbachol يتحلّل بصعوبة ويشتغل على النوعين : المسكاريني يفسر تضيق الحدقة، والنيكوتيني يفسر إفراز الأدرينالين."
+      },
+      {
+        "id": "asmaa-cholinergic1-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Local atropine applied at thermoregulatory sweat glands reduces sweating during sympathetic stimulation. Which arrangement explains this finding?",
+        "options": [
+          "A. Postganglionic sympathetic fiber releases ACh onto muscarinic receptors",
+          "B. Postganglionic sympathetic fiber releases ACh onto nicotinic receptors on the gland",
+          "C. Postganglionic parasympathetic fiber releases ACh onto muscarinic receptors",
+          "D. Postganglionic sympathetic fiber releases norepinephrine onto a2 receptors on the gland"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح هاي الغدد تابعة للـ sympathetic، بس الليف بعد العقدة يفرز AC بدل النور أدرينالين، ويشتغل على مستقبل مسكاريني بالغدة. لهذا الأتروبين يقلّل التعرّق."
+      },
+      {
+        "id": "asmaa-cholinergic1-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Methacholine can provoke bronchoconstriction in a diagnostic challenge. Which receptor-signaling mechanism also explains why asthma is listed as a contraindication to bethanechol in the lecture?",
+        "options": [
+          "A. M2-Gi signaling contracts bronchial smooth muscle",
+          "B. M3-Gq signaling raises intracellular Ca2+ and contracts bronchial smooth muscle",
+          "C. Nicotinic receptor activation on bronchial smooth muscle causes contraction",
+          "D. Endothelial M3 activation releases NO, which contracts bronchial smooth muscle"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح : تنشيط M3 بالقصبات يرفع الكالسيوم داخل العضلة ويقبضها. هذا التأثير يفيد كاختبار ويا الـ Methacholine، بس يفسّر ليش الربو مانع لاستعمال الـ Bethanechol"
+      }
+    ],
+    "cholinergic2": [
+      {
+        "id": "asmaa-cholinergic2-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........................ is the drug of choice that used in atropine fever of flush:",
+        "options": [
+          "a- Neostigmine",
+          "b- Tacarin.",
+          "c- Physostigmine.",
+          "d- Atropine."
+        ],
+        "correctAnswer": 2,
+        "explanation": "إذا المقصود حرارة واحمرار بسبب تسمم الأتروبين فالفايسوستيغمين هو المضاد المذكور بالمحاضرة مو خافض حرارة اعتيادي."
+      },
+      {
+        "id": "asmaa-cholinergic2-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........................ is the drug of choice in the emergency lowering of IOP of both narrow-angle (closed-angle) and wide-angle (open-angle) glaucoma.",
+        "options": [
+          "a- Mivacurium",
+          "b- Carbachole",
+          "c- Pilocarpine.",
+          "d- Malathion."
+        ],
+        "correctAnswer": 2,
+        "explanation": "البيلوكاربين يزيد تصريف سائل العين، فينزل ضغطها. هذا جواب المحاضرة، مو قاعدة علاج طارئ لكل أنواع الزرق."
+      },
+      {
+        "id": "asmaa-cholinergic2-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........................ specific antidote that should be given early (1st 16 hours of exposure) to nerve gases.",
+        "options": [
+          "a- Isoflurofate.",
+          "b- Atropine.",
+          "c- Pralidoxime.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 2,
+        "explanation": "البر اليدوكسيم يعيد تنشيط الإنزيم قبل ما تثبت الرابطة نهائياً. رقم 16 ساعة مذكور بالمحاضرة، موحد ثابت لكل المواد."
+      },
+      {
+        "id": "asmaa-cholinergic2-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "...................... Used with caution in children with fever.",
+        "options": [
+          "a- Edrophonium.",
+          "b- Paracetamol.",
+          "c- Atropine.",
+          "d- Pyridostgmin."
+        ],
+        "correctAnswer": 2,
+        "explanation": "الأتروبين يقلل التعرق، فالجسم يتخلّص من الحرارة بصعوبة المحاضرة تنبه خصوصاً على الرضّع اللي عدهم حمى."
+      },
+      {
+        "id": "asmaa-cholinergic2-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding neostigmine, all of the followings are true except.",
+        "options": [
+          "a- Is a Quaternary amine.",
+          "b- used in atony of bladder & GIT.",
+          "c- Effective in improving cognitive function in Alzheimer type of dementia.",
+          "d- Treatment of Myasthenia Gravis."
+        ],
+        "correctAnswer": 2,
+        "explanation": "النيوستيغمين ما يعبر للدماغ، فخيار تحسين الإدراك بألزهايمر هو الاستثناء."
+      },
+      {
+        "id": "asmaa-cholinergic2-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........................ is an antidote of atropine poisoning.",
+        "options": [
+          "a- Pyridostigmine.",
+          "b- Physostigmine.",
+          "c- Neostigmine.",
+          "d- Pralidoxime."
+        ],
+        "correctAnswer": 1,
+        "explanation": "الفايسوستيغمين يعبر للدماغ ويثبط الإنزيم اللي يكسر الأستيل كولين، فيعاكس تأثير الأتروبين المركزي."
+      },
+      {
+        "id": "asmaa-cholinergic2-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "What is the recommended drug for Sjogren syndrome?",
+        "options": [
+          "a- Glimepiride",
+          "b- cyclopentolate",
+          "c- pilocarpine",
+          "d- Non of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "البيلو كاربين يزيد إفراز اللعاب، فيخفّف جفاف الفم المصاحب لمتلازمة شوغرن مو المتلازمة نفسها."
+      },
+      {
+        "id": "asmaa-cholinergic2-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": "It is drug of choice for the treatment of motion sickness.",
+        "options": [
+          "a- Scopolamine(hyoscine).",
+          "b- Ipratropium.",
+          "c- Benztropine.",
+          "d- Physostigmine."
+        ],
+        "correctAnswer": 0,
+        "explanation": "السكوبولامين، اللي يسموه همين هيوسين، يفيد بدوار الحركة لأن إله تأثير مضاد للغثيان والتقيؤ."
+      },
+      {
+        "id": "asmaa-cholinergic2-q009",
+        "type": "mcq",
+        "isAi": false,
+        "question": "....................................used for diagnosis of myasthenia gravis.",
+        "options": [
+          "a- Pyridostigmine.",
+          "b- Edrophonium",
+          "c- Malathion.",
+          "d- Tacarin."
+        ],
+        "correctAnswer": 1,
+        "explanation": "الإدروفونيوم مفعوله سريع وقصير تاريخياً، التحسّن المؤقت بقوة العضلات كان يدعم التشخيص."
+      },
+      {
+        "id": "asmaa-cholinergic2-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "....................................is an antidote that reverses the nicotinic manifestations of organophosphorus poisoning which should be given within the 1st 16 hours of exposure.",
+        "options": [
+          "a- Isofluorophate.",
+          "b- Malathion",
+          "c- Pralidoxime.",
+          "d- Edrophonium"
+        ],
+        "correctAnswer": 2,
+        "explanation": "البراليدوكسيم يعيد تنشيط الإنزيم ويساعد بتحسن الأعراض النيكوتينية مثل ضعف العضلات. الـ 16 ساعة موحد ثابت لكل المركبات."
+      },
+      {
+        "id": "asmaa-cholinergic2-q011",
+        "type": "mcq",
+        "isAi": false,
+        "question": "....................can not be given in bengin prostatic hyperatrophy:",
+        "options": [
+          "a- Atropine.",
+          "b- Cevimeline.",
+          "c- Pilocarpine",
+          "d- Muscarine"
+        ],
+        "correctAnswer": 0,
+        "explanation": "الأتروبين ممكن يسبب احتباس بول، ولهذا المحاضرة تذكر تضخّم البروستات الحميد ضمن موانع الاستعمال."
+      },
+      {
+        "id": "asmaa-cholinergic2-q012",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The pharmacological actions of pilocarpine on the eye include all of the followings, except:",
+        "options": [
+          "a- rapid miosis (contraction of the circular muscle of the iris)",
+          "b- increase drainage of aqueous humor.",
+          "c- relaxation of ciliary muscles (accommodation for near vision).",
+          "d- An immediate drop in intraocular pressure (IOP)."
+        ],
+        "correctAnswer": 2,
+        "explanation": "البيلوكاربين يخلي العضلة الهدبية تنقبض حتى العين تركّز على القريب؛ مو ترتخي."
+      },
+      {
+        "id": "asmaa-cholinergic2-q013",
+        "type": "mcq",
+        "isAi": false,
+        "question": "physostigmine, is an effective antidote to atropine poisoning rather than Neostigmine, because:",
+        "options": [
+          "a- Both agents enter the CNS.",
+          "b- Physostigmine is a Competitive antagonists that block the muscarinic receptors.",
+          "c- A and B.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 3,
+        "explanation": "من الدوائين بس الفايسوستيغمين يعبر للدماغ. وهو مثبط لإنزيم تكسير الأستيل كولين مو حاصر للمستقبلات المسكارينية."
+      },
+      {
+        "id": "asmaa-cholinergic2-q014",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........................is the drug of choice for differentiation between Myasthenic Crisis & Cholinergic Crisis.",
+        "options": [
+          "a- Rivastigmine.",
+          "b- Tacrine.",
+          "c- Tiotropium",
+          "d- Edrophonium."
+        ],
+        "correctAnswer": 3,
+        "explanation": "حسب الاختبار التاريخي بالمحاضرة، التحسّن المؤقت يشير لأزمة الوهن العضلي، والتدهور يشير الأزمة كولينية."
+      },
+      {
+        "id": "asmaa-cholinergic2-q015",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Reversible acetylcholinesterase inhibitors increase the concentration of acetylcholine by ...................... .",
+        "options": [
+          "a- Directly activating muscarinic receptors.",
+          "b- Slowing the hydrolysis of acetylcholine.",
+          "c- Blocking nicotinic receptors.",
+          "d- Increasing the synthesis of acetylcholinesterase."
+        ],
+        "correctAnswer": 1,
+        "explanation": "من يتثبط الإنزيم، الأستيل كولين يتكسر أبطأ، فيتراكم ويقوى تأثيره."
+      },
+      {
+        "id": "asmaa-cholinergic2-q016",
+        "type": "mcq",
+        "isAi": true,
+        "question": "...................... is used in the chronic management of myasthenia gravis and has a longer duration of action than neostigmine.",
+        "options": [
+          "a- Pyridostigmine.",
+          "b- Edrophonium.",
+          "c- Atropine.",
+          "d- Scopolamine."
+        ],
+        "correctAnswer": 0,
+        "explanation": "مفعوله أطول من النيوستيغمين، ولهذا المحاضرة تذكره للعلاج المزمن للوهن العضلي."
+      },
+      {
+        "id": "asmaa-cholinergic2-q017",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following explains the tachycardia caused by atropine?",
+        "options": [
+          "a- Stimulation of cardiac M2 receptors.",
+          "b- Direct stimulation of cardiac beta-1 receptors.",
+          "c- Blockade of cardiac M2 receptors.",
+          "d- Inhibition of acetylcholinesterase in the heart."
+        ],
+        "correctAnswer": 2,
+        "explanation": "الأتروبين يسد مستقبلات إم 2 بالقلب، فيخف تأثير نظير الودي اللي يبطئ النبض."
+      },
+      {
+        "id": "asmaa-cholinergic2-q018",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following is a muscarinic adverse effect of neostigmine?",
+        "options": [
+          "a- Dry mouth.",
+          "b- Mydriasis.",
+          "c- Constipation.",
+          "d- Bronchospasm."
+        ],
+        "correctAnswer": 3,
+        "explanation": "النيوستيغمين يزيد الأستيل كولين، وتنبيه المستقبلات المسكارينية ممكن يسبب تضيّق القصبات."
+      },
+      {
+        "id": "asmaa-cholinergic2-q019",
+        "type": "mcq",
+        "isAi": true,
+        "question": "...................... is a cholinergic agonist used for the treatment of xerostomia.",
+        "options": [
+          "a- Atropine.",
+          "b- Cevimeline.",
+          "c- Scopolamine.",
+          "d- Edrophonium."
+        ],
+        "correctAnswer": 1,
+        "explanation": "السيفيميلين منشّط كوليني، والمحاضرة تذكره لعلاج جفاف الفم."
+      }
+    ],
+    "cholinergic3": [
+      {
+        "id": "asmaa-cholinergic3-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "is the drug of choice that used in atropine fever of flush:",
+        "options": [
+          "a- Neostigmine",
+          "b- Tacarin.",
+          "c- Physostigmine.",
+          "d- Atropine."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح بحالة التسمم بالأدوية المضادة للمسكارين (Atropine poisoning) تصير أعراض مثل سخونة الجسم (atropine fever) واحمرار الجلد atropine (flush، والعلاج الأفضل والترياق (Antidote) إلها هو الـ Physostigmine لأنه يعبر الحاجز الدموي الدماغي (BBB) ويلغي تأثير الأتروبين المركزي والمحيطي."
+      },
+      {
+        "id": "asmaa-cholinergic3-q002",
+        "type": "case",
+        "isAi": false,
+        "question": "J. is a 37 years old presents for a laparoscopic cholecystectomy, In the operating room, the anesthesia team performs inhalational Halothane for induction of anesthesia plus neuromuscular Blocker for muscle relaxation. Approximately 30 minutes after the administration of the previous agents, the patient's heart rate increased to 130 bpm, and his temperature began to rise rapidly with sever muscle spasm and rigidity.\na- What happens to this patient and why?\nb- Mention the name of the muscle relaxant agent that triggers such complaint?.\nc- How to treat such patient?",
+        "modelAnswer": "a- The patient developed Malignant hyperthermia. It is a rare inherited condition due to a mutation of the Ca²⁺ releasing channels of the sarcoplasmic reticulum, which results in intense muscle spasm and a dramatic rise in body temperature when triggered by certain drugs.\nb- Succinylcholine.\nc- Treated by cooling the body and administration of Dantrolene (a drug that inhibits muscle contraction by preventing Ca²⁺ release from the sarcoplasmic reticulum).",
+        "explanation": "التوضيح المريض صار عنده حالة اسمها ارتفاع الحرارة الخبيث (Malignant hyperthermia بسبب طفرة وراثية بقنوات الكالسيوم بالشبكة الساركوبلازمية بالعضلات، ومن انطوه مخدر الهالوثين ومرخي العضلات الـ Succinylcholine تحفزت القنوات وصار تشنج عضلي قوي وارتفاع خطير بالحرارة ودقات القلب. نعالجها بتبريد الجسم فوراً وإعطاء ابرة Dantrolene حتى تمنع خروج الكالسيوم وترخي العضلات."
+      },
+      {
+        "id": "asmaa-cholinergic3-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Used with caution in children with fever.",
+        "options": [
+          "a- Edrophonium.",
+          "b- Paracetamol.",
+          "c- Atropine.",
+          "d- Pyridostgmin."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الأتروبين يوقف التعرق بالجسم لأنه يغلق مستقبلات المسكارين بالغدد العرقية، وهذا الشي يرفع حرارة الجسم (Hyperthermia / Atropine fever) ويكون خطير جداً خاصة عند الأطفال والرضع، لذلك يستخدم بحذر شديد وياهم إذا عدهم سخونة."
+      },
+      {
+        "id": "asmaa-cholinergic3-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The following drugs affect the extrapyramidal system and used to reduce tremor, involuntary movement and rigidity in patients with Parkinson's disease, except:",
+        "options": [
+          "a- Benztropine",
+          "b- Pirenzepine",
+          "c- Benzhexol.",
+          "d- Procyclidine."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح أدوية الـ Benztropine و Benzhexol و Procyclidine كلها تشتغل مركزياً بالدماغ (Centrally acting) وتقلل الرعشة والتصلب بمرض الباركنسون. أما الـ Pirenzepine فهو يغلق مستقبلات M1 بالمعدة ويُستخدم لعلاج قرحة المعدة فقط وما إله علاقة بالباركنسون."
+      },
+      {
+        "id": "asmaa-cholinergic3-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "is an antidote of atropine poisoning.",
+        "options": [
+          "a- Pyridostigmine.",
+          "b- Physostigmine.",
+          "c- Neostigmine.",
+          "d- Pralidoxime."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الترياق المضاد لتسمم الأتروبين هو الـ Physostigmine لأنه يثبط إنزيم الكولين إستريز ويزيد الأستيل كولين، وبنفس الوقت يعبر للدماغ فيعالج الأعراض العصبية والمحيطية للتسمم."
+      },
+      {
+        "id": "asmaa-cholinergic3-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Malignant hyperthermia caused by:",
+        "options": [
+          "a- Halothane.",
+          "b- Succinylcholine.",
+          "c- A and B.",
+          "d- [UNREADABLE]"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح أشهر دوائين يسببون حالة ارتفاع الحرارة الخبيث (Malignant hyperthermia عند الأشخاص اللي عدهم استعداد وراثي هما مخدر الـ Halothane ومرخي العضلات الـ Succinylcholine ، فالجواب الصحيح هو اثنينهم (A) and (B)."
+      },
+      {
+        "id": "asmaa-cholinergic3-q007",
+        "type": "case",
+        "isAi": false,
+        "question": "A 45-year-old male patient is scheduled for an emergency appendectomy. He has no significant medical history and is not currently taking any medications. The anesthesiologist decides to use succinylcholine as a muscle relaxant during induction of anesthesia. However, shortly after administration of succinylcholine, the patient develops apnea.\n* What is the most likely cause of the patient's apnea? And How does succinylcholine induce apnea?\n* If the anesthesiologist decides to use atracurium as a muscle relaxant then the patient develops sever bronchospasm and skin rash, can you discus such complain?",
+        "modelAnswer": "The patient developed (prolonged paralysis) most likely due to (or low enzyme activity). Normally, succinylcholine is rapidly hydrolyzed by plasma cholinesterase within 5-10 minutes. When this enzyme is deficient or abnormal, succinylcholine remains bound to muscular nAChRs, causing prolonged depolarization and receptor desensitization (Phase II block), leading to prolonged flaccid paralysis of respiratory muscles (intercostals and diaphragm) and apnea. Atracurium is a non-depolarizing neuromuscular blocker that can cause (unrelated to nAChRs). Histamine release leads to smooth muscle contraction in the bronchi (causing severe) and cutaneous vasodilation/allergic reaction (causing and transient hypotension).\n1- Cause & Mechanism of Apnea: Scoline apnea genetic variants in which plasma cholinesterase (pseudocholinesterase) is abnormal\n2- Atracurium complaint: histamine release from mast cells bronchospasm skin rash",
+        "explanation": "التوضيح\nأولاً: المريض صار عنده توقف بالتنفس مطوّل Scoline apnea لأن على الأغلب عنده نقص وراثي بإنزيم الـ Plasma cholinesterase المسؤول عن تكسير الـ Succinylcholine ، فبقى الدواء يشتغل فترة طويلة وشل عضلات التنفس.\nثانياً: دواء الـ Atracurium يسبب تحرر مادة الهيستامين (Histamine release) من الخلايا البدينة (Mast cells)، والهيستامين يسوي تضيق بالقصبات الهوائية (Bronchospasm) وطفح جلدي (Skin rash)."
+      },
+      {
+        "id": "asmaa-cholinergic3-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": "It is drug of choice for the treatment of motion sickness.",
+        "options": [
+          "a- Scopolamine(hyoscine).",
+          "b- Ipratropium.",
+          "c- Benztropine.",
+          "d- Physostigmine."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: دواء الـ Scopolamine ويسموه أيضاً (Hyoscine) يُعتبر العلاج الأول والمفضل Drug of choice) لدوار الحركة والسفر، وينطوه غالباً على شكل لصقات جلدية (Transdermal patches)."
+      },
+      {
+        "id": "asmaa-cholinergic3-q009",
+        "type": "mcq",
+        "isAi": false,
+        "question": "physostigmine, is an effective antidote to atropine poisoning rather than Neostigmine, because:",
+        "options": [
+          "a- Both agents enter the CNS.",
+          "b- Physostigmine is a Competitive antagonists that block the muscarinic receptors.",
+          "c- A and B.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح ولا وحدة من الخيارات صحيحة؛ لأن السبب الحقيقي هو إن الـ Physostigmine مركب ثلاثي الأمين Tertiary amine) يعبر للدماغ (BBB) بينما الـ Neostigmine رباعي الأمين Quaternary) ما يعبر للدماغ (مو) اثنينهم يعبرون مثل ما مكتوب بـ (a ، وبنفس الوقت الـ Physostigmine يثبط إنزيم الكولين إستريز مو يغلق مستقبلات المسكارين ( مثل ما مكتوب بـ (b)."
+      },
+      {
+        "id": "asmaa-cholinergic3-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Scoline apnea due to:",
+        "options": [
+          "a- Genetic variants in which plasma cholinesterase is abnormal.",
+          "b- Neonates.",
+          "c- A mutation of the Ca2+ releasing channels of the sarcoplasmic reticulum.",
+          "d- A and B."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح: توقف التنفس الناتج عن السكسينيل كولين (Scoline apnea) يصير بسبب قلة نشاط إنزيم الـ Plasma cholinesterase، وهذا الشي يصير بحالتين وجود طفرة وراثية بالإنزيم (A) أو عند الأطفال حديثي الولادة (Neonates) وأمراض الكبد (B). أما الخيار (C) فهو يخص الـ Malignant hyperthermia."
+      },
+      {
+        "id": "asmaa-cholinergic3-q011",
+        "type": "mcq",
+        "isAi": false,
+        "question": "..............is a (M3-selective) acts on the bladder to inhibit micturition, and used for treating urinary incontinence.",
+        "options": [
+          "a- Darifenacin.",
+          "b- Pirenzepine.",
+          "c- Cyclopentolate.",
+          "d- Tropicamide."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: دواء الـ Darifenacin ويا الـ Oxybutynin يشتغل بشكل انتقائي على مستقبلات M3 الموجودة بالمثانة فيرخيها ويمنع .)Urinary incontinence( التبول اللاإرادي"
+      },
+      {
+        "id": "asmaa-cholinergic3-q012",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding Succinylcholine, all of the followings are true except:",
+        "options": [
+          "a- It is the only depolarizing blocking drug in clinical use.",
+          "b- It is Used mainly for brief surgical procedures.",
+          "c- ls reversed by anticholinesterase drugs (like neostigmine).",
+          "d- produces initial fasciculations and often postoperative muscle pain."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح كل العبارات صحيحة عن الـ Succinylcholine ما عدا (C)، لأن الـ Succinylcholine مرخي عضلي مزيل للاستقطاب (Depolarizing) ما ينعكس مفعوله بأدوية الـ Neostigmine ، بل بالعكس النيوستغمين يزيده سوءاً (Augments .(phase I block"
+      },
+      {
+        "id": "asmaa-cholinergic3-q013",
+        "type": "mcq",
+        "isAi": false,
+        "question": "is a selective M1 receptor antagonist, used in treatment of peptic ulcer.",
+        "options": [
+          "a- Lansoprazole",
+          "b- Famotidine",
+          "c- Dicyclomine",
+          "d- Sucralfate"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح حسب نص المحاضرة صفحة 7 الدواء الانتقائي لمستقبلات M1 هو Pirenzepine ، وبما إن Pirenzepine ما موجود بالخيارات، فالأقرب والوحيد من عائلة مضادات المسكارين (Antimuscarinics) اللي يشتغل على الجهاز الهضمي بصفحة 5 هو PPI, H2 blocker, mucosal( بينما البقية أدوية حموضة وقرحة من غير عوائل ،Dicyclomine (Dicycloverine( .(protective"
+      },
+      {
+        "id": "asmaa-cholinergic3-q014",
+        "type": "mcq",
+        "isAi": false,
+        "question": "22 yrs old male with a cute gastroenteritis, presented to Medical Emergency Unit with torticollis facial spasm and oculogyric spasm. After full history, the patient was found to be received metoclopramide, to treat vomiting, since 1 hour. The drug of benefit to abolish this side effects is",
+        "options": [
+          "a- Domperidone",
+          "b- Aspirin",
+          "c- Benztropine",
+          "d- All of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح المريض أخذ ابرة ميتوكلوبراميد (بلاسيل وصارت عنده أعراض تشنجات لا إرادية بالرقبة والوجه والعين حتى يرجع التوازن Benztropine وعلاجها هو إعطاء مضاد مسكارين مركزي مثل الـ ،)Extrapyramidal side effects( بالدماغ ويلغي هاي الأعراض."
+      },
+      {
+        "id": "asmaa-cholinergic3-q015",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 44-year-old male presents to the emergency department after being exposed to an insecticides while working in his garden. He arrives with symptoms including excessive salivation, lacrimation, urination, diarrhea, gastrointestinal distress, muscle twitching, and difficulty breathing. The physician suspects organophosphate poisoning and decides to administer atropine as part of the treatment protocol. Atropine will most likely alleviate the following symptoms except:",
+        "options": [
+          "a- Muscle twitching",
+          "b- Excessive salivation",
+          "c- urination",
+          "d- Diarhoea."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: التسمم بالمبيدات الحشرية (Organophosphates) يحفز مستقبلات المسكارين والنيكوتين سوية. الأتروبين يغلق مستقبلات المسكارين فقط فيعالج اللعاب والتبول والإسهال، بس ما يشتغل على مستقبلات النيكوتين بالعضلات، لذلك ما يكدر يعالج رجفة .)Muscle twitching( العضلات"
+      },
+      {
+        "id": "asmaa-cholinergic3-q016",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 65 years-old female diagnosed with overactive bladder, hypertension, presented with Urinary urgency, frequency, and occasional incontinence. The best drug of choice to treat her urine incontinence is:",
+        "options": [
+          "a- Tamsulosin.",
+          "b- Tropicamide.",
+          "c- Oxybutynin.",
+          "d- Pirenzepine"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح المريضة عدها فرط نشاط بالمثانة وسلس بولي (Urinary incontinence)، والدواء المناسب إلها من المحاضرة هو الـ Oxybutynin لأنه يغلق مستقبلات M3 بالمثانة ويقلل التقلصات والتبول المتكرر."
+      },
+      {
+        "id": "asmaa-cholinergic3-q017",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding Tubocurarine, all of the followings are false except:",
+        "options": [
+          "a- produces initial fasciculations and often postoperative muscle pain.",
+          "b- is reversed by neostigmine.",
+          "c- scoline apnea occurs in only about 1 in 2000 individuals.",
+          "d- All of the above."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: السؤال يريد العبارة الوحيدة الصحيحة عن الـ Tubocurarine كلها خطأ ما عدا وحدة). الـ Tubocurarine هو مرخي عضلي غير مزيل للاستقطاب (Non-depolarizing) ، لذلك ينعكس مفعوله بالـ Neostigmine الخيار) B صحيح). أما الرجفة العضلية (A) وتوقف التنفس (C) فهذي تخص الـ Succinylcholine."
+      },
+      {
+        "id": "asmaa-cholinergic3-q018",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following inhaled muscarinic antagonists is classified as a long-acting muscarinic antagonist (LAMA) and is administered once daily as a dry powder inhalation to control COPD?",
+        "options": [
+          "a- Ipratropium.",
+          "b- Tiotropium.",
+          "c- Homatropine.",
+          "d- Propantheline."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Tiotropium يُعتبر دواء طويل المفعول (LAMA) ويُستخدم مرة وحدة باليوم عن طريق الاستنشاق للسيطرة على مرض الإنسداد الرئوي المزمن (COPD) ، بينما الـ Ipratropium قصير المفعول (SAMA)."
+      },
+      {
+        "id": "asmaa-cholinergic3-q019",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A patient with severe renal and hepatic impairment requires a non-depolarizing neuromuscular blocker during surgery. Which agent is most suitable because its elimination depends on spontaneous degradation in plasma rather than liver or kidney function?",
+        "options": [
+          "a- Tubocurarine.",
+          "b- Pancuronium.",
+          "c- Vecuronium.",
+          "d- Atracurium."
+        ],
+        "correctAnswer": 3,
+        "explanation": "لذلك مدة ،)Spontaneous hydrolysis( يتكسر تلقائياً بالبلازما )Cisatracurium ومشتقه Atracurium التوضيح دواء الـ مفعوله ما تتأثر إذا كان المريض عنده فشل كلوي أو كبدي."
+      },
+      {
+        "id": "asmaa-cholinergic3-q020",
+        "type": "mcq",
+        "isAi": true,
+        "question": "During the administration of non-depolarizing neuromuscular blocking agents, which of the following statements correctly describes the sequence of muscle paralysis and recovery?",
+        "options": [
+          "a- The diaphragm is the first muscle to be paralyzed and the last to recover.",
+          "b- Extrinsic eye muscles are affected first, while respiratory muscles are affected last and recover first.",
+          "c- Limb muscles are paralyzed before the small muscles of the face.",
+          "d- Intercostal muscles are paralyzed before the extrinsic eye muscles."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح مرخيات العضلات غير المزيلة للاستقطاب تشل العضلات الصغيرة أول شي مثل عضلات العين الخارجية والوجه، وآخر عضلات تنشل هي عضلات التنفس الحجاب الحاجز ) وأول عضلات تتعافى هي عضلات التنفس أيضاً."
+      },
+      {
+        "id": "asmaa-cholinergic3-q021",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following tertiary amine antimuscarinic agents is developed specifically for ophthalmic use as a mydriatic agent with a short duration of action (~6 hours) compared to atropine?",
+        "options": [
+          "a- Tropicamide.",
+          "b- Atropine methonitrate.",
+          "c- Methscopolamine.",
+          "d- Biperiden."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: دواء الـ Tropicamide وكذلك Cyclopentolate) هو مركب ثلاثي الأمين صنع خصيصاً لقطرات العيون لتوسيع الحدقة (Mydriatic) ويتميز بأن مفعوله قصير حوالي 6 ساعات مقارنة بالأتربين."
+      },
+      {
+        "id": "asmaa-cholinergic3-q022",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A patient receiving succinylcholine during anesthesia is at risk of developing ventricular dysrhythmia or cardiac arrest primarily due to which of the following unwanted effects?",
+        "options": [
+          "a- Severe hypotension from ganglion blockade.",
+          "b- Hyperkalaemia resulting from increased cation permeability of the motor endplates.",
+          "c- Tachycardia caused by blockade of cardiac mAChRs.",
+          "d- Excessive histamine release from mast cells."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح من أخطر الأعراض الجانبية للـ Succinylcholine هو خروج البوتاسيوم من العضلات (Hyperkalaemia) بسبب زيادة نفاذية الأيونات بالصفيحة الحركية، وهذا الشي ممكن يسبب خربطة خطيرة بدقات القلب أو توقف القلب (Cardiac arrest)."
+      }
+    ]
+  },
+  "sinaa": {
+    "dynamic1": [
+      {
+        "id": "sinaa-dynamic1-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The ligand can act by unconventional mechanism of action if it was",
+        "options": [
+          "a- Vaccine",
+          "b- Inhibit certain enzyme",
+          "c- Bind to ion channel",
+          "d- All of the above"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: اللقاحات (Vaccines) تشتغل بطريقة غير تقليدية (Unconventional mechanism) لأنها تحفز الجهاز المناعي بدل ما ترتبط بمستقبلات تقليدية أو قنوات أيونية أو تثبط إنزيمات مثل باقي الأدوية العادية"
+      },
+      {
+        "id": "sinaa-dynamic1-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The drugs may work by unconventional mechanism of action. The following is false",
+        "options": [
+          "a- Nutrients",
+          "b- Being diuretics",
+          "c- Binding Free Molecules or Atoms",
+          "d- Working via an antisense action"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: أغلب المدرات (Diuretics) تشتغل بطرق تقليدية مثل غلق نواقل أيونية أو تثبيط إنزيمات بالكلية (ما عدا الأوزموزية)، بينما المغذيات والارتباط بالجزيئات الحرة (Chelating agents) وتقنية الـ Antisense كلها تعتبر آليات غير تقليدية"
+      },
+      {
+        "id": "sinaa-dynamic1-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding pharmacodynamics:",
+        "options": [
+          "a- Affinity is the maximal response of drug regardless the dose",
+          "b- Efficacy is the ability of drug to bind the receptor.",
+          "c- Potency is the amount of drug in relation to its effect",
+          "d- Ligand is a name given to a molecule that binds to drug."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: الـ Potency (الفاعلية النسبية / القوة هي كمية أو تركيز الدواء المطلوب حتى ينطينا تأثير معين، أما البقية فمعكوسات بالتعريف الـ Affinity هي قوة الارتباط بالمستقبل، والـ Efficacy هي أقصى استجابة ينطيها الدواء، والـ Ligand يرتبط بالمستقبل مو بالدواء)."
+      },
+      {
+        "id": "sinaa-dynamic1-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Selectivity means deliver drug to the patient, the following is false",
+        "options": [
+          "a- With minimal efficacy.",
+          "b- Can achieved by Modification of drug structure.",
+          "c- Chosen Selective delivery system.",
+          "d- Leads to minimal unwanted effects."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الانتقائية (Selectivity) هدفها نوصل الدواء للمريض بأعلى كفاءة (Maximal efficacy) وأقل أعراض جانبية، مو بأقل كفاءة (Minimal efficacy) ، فلهذا الخيار A هو الجملة الخاطئة."
+      },
+      {
+        "id": "sinaa-dynamic1-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "If (30 mg) of drug A produce the same response produces by (80 mg) of drug B here:",
+        "options": [
+          "a- Drug (B) is more potent than drug (A).",
+          "b- Drug (B) has more efficacy than drug (A).",
+          "c- Both drugs has equal efficacy.",
+          "d- Both drugs have equal potency"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح بما إن الدوائين انطوا نفس الاستجابة والتأثير بالضبط، معناها الـ Efficacy مالتهم متساوية. وبالنسبة للـ Potency فالدواء A هو الأقوى (More potent) لأنه احتاج جرعة أقل (30) ملغ) مقارنة بـ B 80 ملغ) ، بس الخيار الصحيح الموجود هو C."
+      },
+      {
+        "id": "sinaa-dynamic1-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding drug selectivity:",
+        "options": [
+          "a- It is delivery of drug to the patient with maximal efficacy.",
+          "b- It is delivery of drug to the patient with Minimal unwanted effects.",
+          "c- It can be achieved by modification of drug structure.",
+          "d- All of the above."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح كل النقاط المذكورة صحيحة؛ انتقائية الدواء تعني نوصل الدواء بأعلى كفاءة وأقل آثار جانبية، ونكدر نحقق هالشي عن طريق تعديل التركيب الكيميائي للدواء أو اختيار نظام توصيل دوائي انتقائي"
+      },
+      {
+        "id": "sinaa-dynamic1-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": ".is an Osmotic diuretic.",
+        "options": [
+          "a- Mannitol.",
+          "b- Acetazolamide.",
+          "c- Amiloride.",
+          "d- Spirinlactone."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الـ Mannitol هو المثال الأشهر على المدرات الأوزموزية (Osmotic diuretics واللي يشتغل بآلية فيزيائية (الضغط الأوزموزي لسحب الماء بدون ما يرتبط بمستقبلات خلوية"
+      },
+      {
+        "id": "sinaa-dynamic1-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding pharmacodynamics, the false statement is:",
+        "options": [
+          "a- Selectivity means delivering drug to the patient with maximal affinity and minimal side effects",
+          "b- Albumin level play important role in adjustment of pediatric dose",
+          "c- Drug toxication more in female than male",
+          "d- Competitive antagonist means binding of drug on the same receptor of agonist but on orthosteric site."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: تعريف الـ Selectivity الصحيح هو إيصال الدواء بأعلى كفاءة (Maximal efficacy) مو (Maximal affinity)، لأن الدواء ممكن يكون عنده ارتباط قوي (Affinity) بس بدون فعالية أو يرتبط بأكثر من مكان"
+      },
+      {
+        "id": "sinaa-dynamic1-q009",
+        "type": "case",
+        "isAi": false,
+        "question": "If intravenous injection of 80 mg of drug A produce the same maximal effect of intravenous 40 mg of drug B.\na- Which is more potent drug? Why?\nb- Which more efficacious drug? Why?\nc- What are the bioavailabilities of these drugs?",
+        "modelAnswer": "a- Drug B is more potent (requires a lower dose of 40 mg vs 80 mg to achieve the same effect).\nb- Both drugs have equal efficacy (both produce the same maximal effect).\nc- Bioavailability is 100% (or 1) for both drugs because they are administered intravenously (IV).",
+        "explanation": "التوضيح: أولاً: الدواء B أكثر قوة (More potent لأنه انطى نفس التأثير بجرعة أقل (40) ملغ مقارنة بـ 80 ملغ). ثانياً: ثنينهم الهم نفس الكفاءة (Equal efficacy) لأن السؤال يكول انطوا نفس أقصى تأثير (Same maximal effect). ثالثاً: التوافر الحيوي (Bioavailability) إلهم 100 لأنهم انعطوا عن طريق الوريد مباشرة (Intravenous) ."
+      },
+      {
+        "id": "sinaa-dynamic1-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding tolerance",
+        "options": [
+          "a- It means decreased response to same dose with repeated (constant) exposure",
+          "b- Less drug needed to achieve same effect",
+          "c- It means sensitization",
+          "d- None of the above"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح التحمل الدوائي (Tolerance) معناه جسم المريض يتعود على الدواء ويه الاستمرار، فتقل الاستجابة لنفس الجرعة ونحتاج نزيد الجرعة حتى نحصل نفس التأثير الأولي"
+      },
+      {
+        "id": "sinaa-dynamic1-q011",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding tolerance, all are true except:",
+        "options": [
+          "a- Decreased response to same dose with repeated (constant) exposure.",
+          "b- More drug needed to achieve same effect.",
+          "c- It means sensitization.",
+          "d- Sometimes occurs in an acute dose."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: التحمل (Tolerance) هو نقصان بالاستجابة، أما الـ Sensitization التحسس أو فرط الاستجابة فهو عكسه تماماً ويعني زيادة الاستجابة لنفس الجرعة، فلهذا C هي الجملة الخاطئة وملاحظة: التحمل الحاد بعد جرعة أو جرعات قليلة يسمى Tachyphylaxis)."
+      },
+      {
+        "id": "sinaa-dynamic1-q012",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Rapid development of tolerance that occurs acutely after only a few doses of a drug is specifically termed:",
+        "options": [
+          "a- Sensitization",
+          "b- Tachyphylaxis",
+          "c- Potency",
+          "d- Idiosyncrasy"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Tachyphylaxis هو نوع خاص من التحمل الدوائي (Tolerance) يصير بشكل سريع جداً وحاد بعد جرعة وحدة أو جرعات قليلة متتالية (مثل قطرات الأنف المزيلة للاحتقان)."
+      },
+      {
+        "id": "sinaa-dynamic1-q013",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding drug-receptor interactions, an antagonist that binds to an allosteric site on the receptor to reduce the agonist's maximal efficacy is called:",
+        "options": [
+          "a- Competitive antagonist",
+          "b- Non-competitive antagonist",
+          "c- Partial agonist",
+          "d- Chemical antagonist"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: المضاد غير التنافسي Non-competitive antagonist) يرتبط بمكان ثاني بالمستقبل غير المكان الأصلي (Allosteric site) ويغير شكل المستقبل بحيث يقلل أقصى استجابة (Maximal efficacy) حتى لو زدنا جرعة الـ Agonist."
+      },
+      {
+        "id": "sinaa-dynamic1-q014",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following drugs acts via a physical or chemical unconventional mechanism by neutralizing gastric acid directly without binding to cellular receptors?",
+        "options": [
+          "a- Antacids (e.g., Magnesium hydroxide)",
+          "b- Beta-blockers",
+          "c- ACE inhibitors",
+          "d- Calcium channel blockers"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح مضادات الحموضة (Antacids) تشتغل بتفاعل كيميائي بسيط معادلة حامض المعدة (HCI بدون ما ترتبط بأي مستقبلات خلوية فلهذا تعتبر مثال كلاسيكي على الآليات غير التقليدية."
+      },
+      {
+        "id": "sinaa-dynamic1-q015",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A drug that binds to a receptor and produces a sub-maximal response even when 100% of the receptors are occupied is known as:",
+        "options": [
+          "a- Full agonist",
+          "b- Partial agonist",
+          "c- Competitive antagonist",
+          "d- Inverse agonist"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Partial agonist يرتبط بالمستقبل وينطي استجابة أقل من الاستجابة الكاملة (Sub-maximal response) حتى لو شغل كل المستقبلات الموجودة."
+      },
+      {
+        "id": "sinaa-dynamic1-q016",
+        "type": "mcq",
+        "isAi": true,
+        "question": "On a graded dose-response curve, a drug with higher potency will have its curve shifted:",
+        "options": [
+          "a- To the right",
+          "b- To the left",
+          "c- Downward",
+          "d- Upward"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح كل ما زادت قوة الدواء (Potency) معناها نحتاج جرعة أقل حتى نوصل لنفس التأثير ، فلهذا المنحنى مالته ينزاح لليسار (To the left) باتجاه الجرعات الأقل."
+      }
+    ],
+    "dynamic2": [
+      {
+        "id": "sinaa-dynamic2-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Factors affecting drug safety and effective, related to the drug",
+        "options": [
+          "a- Side effects these are indirect effects resulting from primary drug action.",
+          "b- Secondary effect is undesired effect resulting from action of the drugs on other sites, and occurring at therapeutic doses.",
+          "c- Toxic effects may occur at therapeutic dose",
+          "d- All of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الاختيار (a) و (b) عاكس بيهم التعاريف؛ لأن الـ Side effect هو تأثير غير مرغوب يصير بمواقع ثانية بالجرعة العلاجية بينما الـ Secondary effect هو تأثير غير مباشر ناتج من الفعل الأساسي للدواء. أما الاختيار (c) فهو الصحيح لأن الـ Toxic )therapeutic dose( اللي يصير لما ننطي جرعة علاجية عادية Relative toxic effect( نوعين، والنوع الثاني هو effect المريض عنده فشل كلوي أو كبدي"
+      },
+      {
+        "id": "sinaa-dynamic2-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Factors affecting drug safety and effective, related to the patient",
+        "options": [
+          "a- Biological variation",
+          "b- Female metabolize drug faster than male, so toxicity more in female",
+          "c- Route of administration",
+          "d- Medication error in package"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الـ Biological variation هو أول عامل يخص المريض related to the patient). أما (b) فغلط لأن الذكور (Male) هم اللي يسوون أيض للدواء أسرع من الإناث، ولهذا التسمم أكثر بالإناث والاختيارين (c) و (d) هذوله عوامل تخص الدواء نفسه (related to the drug مو المريض."
+      },
+      {
+        "id": "sinaa-dynamic2-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding tolerance",
+        "options": [
+          "a- It means decreased response to same dose with repeated (constant) exposure",
+          "b- Less drug needed to achieve same effect",
+          "c- It means sensitization",
+          "d- None of the above"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: التحمل (Tolerance) معناه قلة استجابة الجسم لنفس الجرعة من الدواء لما يتكرر استخدامه بشكل مستمر. بينما (b) و (c) يخصون الـ Sensitization اللي هو عكس الـ Tolerance)"
+      },
+      {
+        "id": "sinaa-dynamic2-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding types of drug dosing :",
+        "options": [
+          "a- Fixed dose fixed interval like steroid",
+          "b- Minimal effective dose like antibiotics",
+          "c- Maximal effective dose like anticancer",
+          "d- All of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح حسب تصنيف الجرعات بالمحاضرة، الـ Maximal effective dose مثاله هو أدوية السرطان (anticancer) فهذا الوحيد الصحيح. أما الاختيارين (a) و (b) فعاكس الأمثلة مالتهم؛ لأن الـ Fixed dose مثاله الـ antibiotics، والـ Minimal effective dose مثاله الـ steroid"
+      },
+      {
+        "id": "sinaa-dynamic2-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The followings are factors affecting drug safety and effectiveness that related to the patients, except:",
+        "options": [
+          "a- Biological variation",
+          "b- Age",
+          "c- Side effects",
+          "d- Sex"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: السؤال يريد العامل اللي ما يخص المريض (except). كل من الـ Biological variation والـ Age والـ Sex هي عوامل تخص المريض، بينما الـ Side effects هو عامل يخص الدواء نفسه related to the drug) ."
+      },
+      {
+        "id": "sinaa-dynamic2-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "If (30 mg) of drug A produce the same response produces by (80 mg) of drug B here:",
+        "options": [
+          "a- Drug (B) is more potent than drug (A).",
+          "b- Drug (B) has more efficacy than drug (A).",
+          "c- Both drugs has equal efficacy.",
+          "d- Both drugs have equal potency"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح بما إن الدوائين انطوا نفس الاستجابة (same response معناها عدهم نفس الفعالية القصوى (equal efficacy). أما من ناحية القوة (potency)، فدواء (A) هو الأقوى لأنه احتاج جرعة أقل (30) mg) حتى ينطي نفس التأثير مال دواء (B) اللي احتاج (80) mg)."
+      },
+      {
+        "id": "sinaa-dynamic2-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding tolerance, all are true except:",
+        "options": [
+          "a- Decreased response to same dose with repeated (constant) exposure.",
+          "b- More drug needed to achieve same effect.",
+          "c- It means sensitization.",
+          "d- Sometimes occurs in an acute dose."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح كل النقاط (a) هي نصاً من تعريف وخصائص الـ Tolerance بالمحاضرة يقل التأثير ، نحتاج جرعة أكبر، ومرات يصير بجرعة حادة مثل الكحول). العبارة الغلط الوحيدة هي (c) لأن الـ Tolerance معناه (desensitization) مو sensitization"
+      },
+      {
+        "id": "sinaa-dynamic2-q008",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding drug interactions (Agonism), when a drug lacking an effect of its own increases the effect of a second active drug (0 + 1 > 1) this is called:",
+        "options": [
+          "a- Additive effect",
+          "b- Summation",
+          "c- Potentiation",
+          "d- Synergism"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح هذا تعريف الـ Potentiation نصاً، دواء ما عنده تأثير وحده (صفر) بس يزيد من تأثير دواء ثاني فعال (مثل Clavulanic acid و یا Amoxicillin)."
+      },
+      {
+        "id": "sinaa-dynamic2-q009",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following is true regarding Therapeutic Index (TI):",
+        "options": [
+          "a- It is measured by ED50 / LD50",
+          "b- Warfarin has a large therapeutic index",
+          "c- Small therapeutic index means a low safety margin",
+          "d- Penicillin has a small safety margin"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح كلما كان الـ Therapeutic index) صغير مثل الـ Warfarin)، معناها هامش الأمان قليل وأي زيادة بسيطة بالجرعة تسبب تسمم. أما القانون الصحيح فهو (LD50 / ED50) والبنسلين عنده هامش أمان كبير"
+      },
+      {
+        "id": "sinaa-dynamic2-q010",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Rapidly developing tolerance caused by receptor changes or depletion of neurotransmitters in nerve endings (e.g. amphetamine) is termed:",
+        "options": [
+          "a- Cross-tolerance",
+          "b- Tachyphylaxis",
+          "c- Idiosyncrasy",
+          "d- Natural tolerance"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Tachyphylaxis هو التحمل اللي يصير بسرعة كلش بسبب تغيرات بالمستقبلات أو نفاذ النواقل العصبية من النهايات العصبية ومثاله الأمفيتامين"
+      },
+      {
+        "id": "sinaa-dynamic2-q011",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding pharmacogenetics and idiosyncrasy, all of the following are true except:",
+        "options": [
+          "a- Slow acetylators of INH are more prone to peripheral neuropathy",
+          "b- Fast acetylators of INH are more prone to INH-induced hepatitis",
+          "c- Patients with G6PD deficiency are prone to hemolysis after aspirin",
+          "d- Fast acetylators of hydralazine are more prone to SLE-like syndrome"
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح العبارة (d) غلط لأن الـ (Slow acetylators) للـ Hydralazine هم اللي يكونون معرضين لمتلازمة تشبه الذئبة الحمراء (SLE-like syndrome) مو الـ Fast acetylators باقي الاختيارات كلها صحيحة"
+      },
+      {
+        "id": "sinaa-dynamic2-q012",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding the dissociation constant (Kd) of a drug from its receptor:",
+        "options": [
+          "a- Higher Kd value means higher affinity for the receptor",
+          "b- Higher Kd value means weaker interaction and lower affinity",
+          "c- Low Kd value means weaker interaction",
+          "d- Kd has no relation to receptor affinity"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: العلاقة عكسية بين ثابت التفكك (Kd) والألفة (Affinity) ؛ كلما زادت قيمة الـ Kd معناها الارتباط أضعف والألفة أقل للمستقبل."
+      }
+    ],
+    "parkinson1": [
+      {
+        "id": "sinaa-parkinson1-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding Levodopa, the false statement is:",
+        "options": [
+          "a- It binds to dopamine receptor peripherally and centrally.",
+          "b- It activates chemoreceptor trigger zone",
+          "c- Pyridoxine increases its peripheral metabolism",
+          "d- Can be taken safely with selective MAO-B inhibitor."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الليفودوبا (Levodopa) هو مجرد مادة أولية (Precursor) تعبر الحاجز الدموي الدماغي (BBB) وتتحول داخل الدماغ وبالمحيط بواسطة إنزيم dopa decarboxylase إلى دوبامين، والدوبامين هو اللي يرتبط بالمستقبلات مو الليفودوبا نفسه. باقي النقاط صحيحة هو ينشط منطقة الـ CTZ ويسوي لعبان نفس وتقيؤ، وفيتامين (B6 (Pyridoxine يزيد من تكسيره بالمحيط، وممكن ينأخذ بأمان ويه مثبطات MAO-B الانتقائية الخطورة تصير ويه مثبطات MAO غير الانتقائية)."
+      },
+      {
+        "id": "sinaa-parkinson1-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "66 years old patient, a known case of parkinson's disease on L dopa, presented to Neurological Consultant Unit with blurred vision, agitation, nausea and vomiting, in this case:",
+        "options": [
+          "a- Peripheral nausea and vomiting may become less in presence of carbidopa",
+          "b- Agitation occurs due to stimulation of tubuloinfindibular pathway",
+          "c- Blurred vision was due to miosis.",
+          "d- Centrally stimulated nausea and vomiting may become less in presence of carbidopa."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: الكاربيدوبا (Carbidopa) ما يعبر للدماغ، فيمنع تحول الليفودوبا إلى دوبامين بالمحيط (Peripherally)، وبهذا يقلل لعبان النفس والتقيؤ المحيطي النقطة A صحيحة). أما باقي الاختيارات فغلط لأن التهيج (Agitation) يصير بسبب تحفيز مسار سببه توسع الحدقة Blurred vision( وغواش العين ،tuberoinfundibular مو الـ Mesolimbic-mesocortical( (Mydriasis) مو تضيقها، والكاربيدوبا ما يقلل التقيؤ المركزي لأن أصلاً ما يعبر للدماغ."
+      },
+      {
+        "id": "sinaa-parkinson1-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The followings are the strategies of drug treatment in Parkinson's disease, ex",
+        "options": [
+          "a- Increasing uptake of dopamine",
+          "b- Giving drug that antagonize Acetyl choline activity.",
+          "c- Using drugs that inhibit metabolism of dopamine",
+          "d- Giving dopamine agonist."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: السؤال يريد الاستثناء (except). استراتيجيات علاج الباركنسون تعتمد على تقليل سحب الدوبامين (Decrease uptake of dopamine) حتى يبقى الدوبامين فترة أطول بالمشبك العصبي مو زيادة سحبه (Increasing uptake). بينما باقي النقاط مضادات الأستيل كولين مثبطات تكسير الدوبامين، ومحفزات مستقبلات الدوبامين كلها طرق صحيحة للعلاج."
+      },
+      {
+        "id": "sinaa-parkinson1-q004",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding the pharmacokinetics and administration of Levodopa, all of the following are true EXCEPT:",
+        "options": [
+          "a- Protein-rich meals interfere with its intestinal absorption.",
+          "b- Adding carbidopa increases the fraction of L-dopa entering the brain to about 10%.",
+          "c- Only 1-3% of administered levodopa enters the brain unaltered when given alone.",
+          "d- It should be taken immediately after heavy protein meals to minimize gastric irritation."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح: الوجبات الغنية بالبروتين ( مثل الأحماض الأمينية leucine و isoleucine) تتنافس ويه الليفودوبا وتقلل امتصاصه، لذلك لازم ينوصف قبل الأكل (before meal) مو بعد وجبة دسمة بالبروتين."
+      },
+      {
+        "id": "sinaa-parkinson1-q005",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following antiemetic drugs is preferred to treat Levodopa-induced nausea and vomiting without worsening Parkinsonian symptoms?",
+        "options": [
+          "a- Metoclopramide",
+          "b- Domperidone",
+          "c- Haloperidol",
+          "d- Phenothiazines"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: نستخدم الـ Domperidone لأن يسد مستقبلات D2 بالمحيط فقط وما يعبر للدماغ، فما يخرب شغل علاج الباركنسون. عكس الـ Metoclopramide والـ Haloperidol والـ Phenothiazines اللي يعبرون للدماغ ويسدون مستقبلات الدوبامين مركزياً ويزيدون أعراض الباركنسون."
+      },
+      {
+        "id": "sinaa-parkinson1-q006",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Levodopa is contraindicated in patients with all of the following conditions EXCEPT:",
+        "options": [
+          "a- Glaucoma",
+          "b- Melanoma",
+          "c- Idiopathic Parkinson's disease",
+          "d- Concurrent therapy with non-selective MAO inhibitors"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الليفودوبا هو العلاج الأساسي لمرض الباركنسون مجهول السبب (Idiopathic PD). أما البقية فهي موانع استعمال (Contraindications) بالـ Glaucoma يرفع ضغط العين بسبب توسع الحدقة، وبالـ Melanoma يزيد صبغة الميلانين، ومع .)Hypertensive crisis( غير الانتقائية يسبب ارتفاع خطير بالضغط MAO مثبطات"
+      },
+      {
+        "id": "sinaa-parkinson1-q007",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following statements best describes the \"on-off phenomenon\" associated with chronic Levodopa therapy?",
+        "options": [
+          "a- It is caused by irreversible degeneration of cholinergic neurons in the striatum.",
+          "b- Fluctuations in plasma L-dopa levels cause shifts between akinesia and dyskinesia.",
+          "c- It can be completely prevented by administering dopamine directly instead of L-dopa.",
+          "d- It indicates that Parkinson's disease progression has been permanently halted."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح ظاهرة الـ (on-off) تصير بسبب صعود ونزول مستوى الليفودوبا بالدم خلال اليوم، مما يسبب تقلب بحالة المريض بين فقدان الحركة (akinesia) والحركات اللاإرادية (dyskinesia) ، والعلاج يخفف الأعراض بس ما يوقف تطور المرض."
+      },
+      {
+        "id": "sinaa-parkinson1-q008",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Concerning the pathophysiology and clinical presentation of Parkinson's disease, which statement is correct?",
+        "options": [
+          "a- Motor symptoms appear when about 50% of dopaminergic neurons in the substantia nigra are lost.",
+          "b- Degeneration of substantia nigra leads to decreased excitatory activity of Acetylcholine.",
+          "c- Dopamine acts as an excitatory neurotransmitter in the nigrostriatal pathway.",
+          "d- Non-motor symptoms include rigidity, resting tremor, and bradykinesia."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الأعراض الحركية للباركنسون تبدأ تظهر لمن يفقد المريض حوالي 50% من الخلايا العصبية المنتجة للدوبامين. باقي النقاط خطأ لأن الدوبامين ناقل مثبط (inhibitory) والأستيل كولين منشط (excitatory) ونشاطه يزداد بالمرض، والـ Rigidity والـ Tremor والـ Bradykinesia هي أعراض حركية (Motor) مو غير حركية."
+      }
+    ],
+    "parkinson2": [
+      {
+        "id": "sinaa-parkinson2-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding Selegiline",
+        "options": [
+          "a- Therapeutically it is a non-selective Mono amino oxidase inhibitor",
+          "b- It is more potent than rasagiline",
+          "c- At low dose it activates both MAO A and B.",
+          "d- It can produce insomnia"
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح: دواء الـ Selegiline بالجسم يتحول (يتأيض) إلى مواد منبهة تشبه الأمفيتامين (methamphetamine and amphetamine)، وهذه المواد تسبب أرق (insomnia) خصوصاً إذا انأخذ الدواء ورة الظهر أو بجرعات عالية. أما باقي الاختيارات فكلها خطأ لأن هو selective لـ MAO-B بالجرعات العلاجية، والـ Rasagiline أقوى منه"
+      },
+      {
+        "id": "sinaa-parkinson2-q002",
+        "type": "case",
+        "isAi": false,
+        "question": "Mahmood Kamal, a 66 years old patient and a known case of hepatic impairment, presented to Neurological Consultant Unit with muscle rigidity, rest tremor, akinesia and flat facies. After full history, examination and investigation, he was diagnosed as a case of Parkinson disease and started treatment with L-dop-carbidopa combination, but after 2 years he visited his consultant neurologist because his suffering from change in response from akinesia to dyskinesia and vice versa, which obligated the neurologist to add COMT inhibitor drug to improve his condition.\na- Why this change in response occur?\nb- Mention 3 benefits from using I-dopa-carbidopa combination?\nC- Which drug the neurologist add to improve his condition?",
+        "modelAnswer": "a- On-Off phenomenon / Fluctuation (COMT converts L-dopa peripherally into 3-OMD which competes with L-dopa for active transport to CNS, alongside disease progression).\nb- 1. Decrease peripheral metabolism of L-dopa so more reaches the brain. 2. Decrease the required dose of L-dopa. 3. Decrease peripheral side effects (nausea, vomiting, postural hypotension).\nc- Entacapone (safe in hepatic impairment, unlike Tolcapone which causes severe liver damage / necrosis).",
+        "explanation": "L- راح يقل تكسير الـ ،L-dopa ويه Carbidopa لمن ننطي )On-Off phenomenon / Fluctuation سبب التغير بالاستجابة - هذه المادة-methyldopa (3-OMD( إلى مادة اسمها L-dopa يحول كمية كبيرة من COMT في إنزيم الـ periphery بال dopa تتنافس ويه L-dopa على الناقل اللي يدخلهم للدماغ (active transport to CNS) ، في تقل استجابة المريض ويصير عنده تذبذب بين عدم الحركة (akinesia) والحركة اللاإرادية (dyskinesia)، بالإضافة لتقدم المرض.\nCarbidopa مع L-dopa 3 - فوائد من دمج\n1. تقليل تكسير الـ L-dopa خارج الدماغ (peripheral metabolism) في تزيد الكمية اللي توصل للدماغ وتتحول إلى دوبامين.\n2. تقليل الجرعة المطلوبة من الـ L-dopa.\n3. تقليل الأعراض الجانبية المحيطية (Peripheral side effects) مثل الغثيان والتقيؤ (nausea and vomiting) وهبوط الضغط الانتصابي postural hypotension)\nالدواء اللي يضيفه الطبيب يضيف دواء Entacapone لأن المريض عنده عجز بالكبد hepatic impairment، والـ Tolcapone يسبب تلف شديد بالكبد severe liver damage / necrosis، فـ الخيار الأمن والأفضل لمرضى الكبد هو Entacapone)."
+      },
+      {
+        "id": "sinaa-parkinson2-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The following drugs affect the extrapyramidal system and used to reduce tremor, involuntary movement and rigidity in patients with Parkinson's disease, except:",
+        "options": [
+          "a- Benztropine",
+          "b- Pirenzepine",
+          "c- Benzhexol.",
+          "d- Procyclidine."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: أدوية الـ Antimuscarinic اللي تعبر للدماغ (Centrally acting) وتستخدم لعلاج الرجفة والتيبس بالباركنسون هي M1( فهذا يشتغل محيطياً بالمعدة Pirenzepine أما الـ .Procyclidine و Trihexyphenidyl نفسه Benzhexol و Benztropine blocker) لعلاج القرحة وما يعبر للدماغ."
+      },
+      {
+        "id": "sinaa-parkinson2-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "35 yrs old lady presented to Breast Consultant Unit with excess breast milk secretion, even she was not lactating. After full examination and investigations, she was diagnosed as hyperprolactinemia. The proper drug to treat this patient is:",
+        "options": [
+          "a- Cabergoline",
+          "b- Metoclopramide",
+          "c- Phenytoin",
+          "d- Phenobarbital"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح المريضة عدها ارتفاع بهرمون الحليب (Hyperprolactinemia)، والدواء المناسب هو Cabergoline لأن يشتغل على مستقبلات D2 بقوة ولفترة طويلة فيثبط إفراز هرمون البرولاكتين بشكل فعال. بينما الـ Metoclopramide يسد مستقبلات الدوبامين فبالعكس يزيد الحليب)."
+      },
+      {
+        "id": "sinaa-parkinson2-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "60 years old male, a known case of peripheral vascular disease, presented with many extrapyramidal symptoms which lead to diagnosed him as a case of Parkinson disease. The drug of choice to this patient is:",
+        "options": [
+          "a- Bromocriptine",
+          "b- Cabergoline",
+          "c- Ergot related dopamine agonist",
+          "d- Ropinirole"
+        ],
+        "correctAnswer": 3,
+        "explanation": "في نختار له دواء من .)Erythromelalgia( لأنها تسبب تضيق والتهاب بالأوعية Cabergoline و Bromocriptine مثل( derivatives التوضيح المريض عنده مرض بالأوعية الدموية المحيطية (peripheral vascular disease) ، لذلك نتجنب مجموعة الـ Ergot الجيل الثاني (Non-ergot) وهو Ropinirole اللي يعتبر خط أول وآمن إله"
+      },
+      {
+        "id": "sinaa-parkinson2-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "30 yrs old pregnant lady, introduce to trauma to her head, which lead to degeneration of substantia nigra. Regarding drug which is relatively safe to this lady, The following is false:",
+        "options": [
+          "a- Rasagiline",
+          "b- Pramipexole",
+          "c- Amantjaine",
+          "d- None of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الأدوية اللي تعتبر آمنة نسبياً بالحمل (Category (C) لعلاج الباركنسون حسب المحاضرة هي: Levodopa, Rasagiline فـ مو من ضمنهم ويُعتبر غير أمن )Amantjaine المكتوب خطأ مطبعي Amantadine أما دواء الـ .Pramipexole, Ropinirole بالحمل، لذلك هو العبارة الخاطئة (False)."
+      },
+      {
+        "id": "sinaa-parkinson2-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding neurodegenerative disorders:",
+        "options": [
+          "a- Butyrophenones cause irreversible parkinsonism",
+          "b- Tolcapone may cause severe liver damage",
+          "c- Rasagiline is a reversible inhibitor of MAO B.",
+          "d- Low dose Selegiline may leads to loss of selectivity to MAO В."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح العبارة الصحيحة الوحيدة هي إن دواء الـ Tolcapone ممكن يسبب تلف شديد بالكبد (severe liver damage / necrosis) ولهذا يحتاج مراقبة لوظائف الكبد. أما الباقي فغلط لأن الـ Rasagiline هو irreversible ، والـ Selegiline يفقد انتقائيته بالجرعات العالية فوق 10 mg) مو القليلة"
+      },
+      {
+        "id": "sinaa-parkinson2-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A selective MAO-B inhibitor, used in parkinson's disease is :",
+        "options": [
+          "a- Selegiline",
+          "b- Phenobarbital",
+          "c- Haloperidol",
+          "d- Diazepam"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: دواء الـ Selegiline هو مثبط انتقائي لإنزيم MAO-B ( من الجيل الأول ويُستخدم بعلاج مرض الباركنسون حتى يقلل تكسير الدوبامين بالدماغ"
+      },
+      {
+        "id": "sinaa-parkinson2-q009",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The followings are the strategies of drug treatment in Parkinson's disease, except:",
+        "options": [
+          "a- Increasing uptake of dopamine",
+          "b- Giving drug that antagonize Acetyl choline activity.",
+          "c- Using drugs that inhibit metabolism of dopamine",
+          "d- Giving dopamine agonist."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: إحنا بمرض الباركنسون نريد نزيد الدوبامين بالـ synapse حتى يشتغل في نسوي العكس نثبط إعادة امتصاصه (Inhibition of reuptake مثل ما يسوي Amantadine) مو نزيد امتصاصه Increasing uptake) بينما باقي النقاط كلها استراتيجيات صحيحة للعلاج."
+      },
+      {
+        "id": "sinaa-parkinson2-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding bromocriptine, all are true except:",
+        "options": [
+          "a- It can act as partial agonist on D2 receptor.",
+          "b- It can be used safely in patient with psychosis.",
+          "c- It can be used in treatment of hyperprolactinemia.",
+          "d- It may cause pulmonary infiltrate."
+        ],
+        "correctAnswer": 1,
+        "explanation": ")psychotic illness بالمرضى اللي عدهم تاريخ مرضي للذهان Contraindicated( ممنوع منعاً باتاً Bromocriptine التوضيح الـ لأن هو يزيد الهلوسة والتخيلات (hallucination and delusion) حتى أكثر من الـ L-dopa، في مستحيل نكول عليه يستخدم بأمان"
+      },
+      {
+        "id": "sinaa-parkinson2-q011",
+        "type": "mcq",
+        "isAi": false,
+        "question": "22 yrs old male with a cute gastroenteritis, presented to Medical Emergency Unit with torticollis facial spasm and oculogyric spasm. After full history, the patient was found to be received metoclopramide, to treat vomiting, since 1 hour. The drug of benefit to abolish this side effects is",
+        "options": [
+          "a- Domperidone",
+          "b- Aspirin",
+          "c- Benztropine",
+          "d- All of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: المريض أخذ Metoclopramide (اللي يسد مستقبلات D2 بالدماغ وصار عنده أعراض جانبية خارج هرمية (Extrapyramidal symptoms تشنج بالرقبة والوجه والعين بسبب اختلال التوازن وزيادة نشاط الـ Acetylcholine. العلاج اللي يوقف هذه التشنجات فوراً هو دواء من مجموعة الـ Antimuscarinic يعبر للدماغ مثل Benztropine"
+      },
+      {
+        "id": "sinaa-parkinson2-q012",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding Levodopa, the false statement is:",
+        "options": [
+          "a- It binds to dopamine receptor peripherally and centrally.",
+          "b- It activates chemoreceptor trigger zone",
+          "c- Pyridoxine increases its peripheral metabolism",
+          "d- Can be taken safely with selective MAO-B inhibitor."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح العبارة الخاطئة هي A لأن الـ Levodopa هو مجرد مادة أولية (Precursor) ما يرتبط مباشرة بمستقبلات الدوبامين، وإنما لازم يتحول أول شي إلى Dopamine بواسطة إنزيم DOPA decarboxylase وبعدين الدوبامين هو اللي يرتبط بالمستقبلات."
+      },
+      {
+        "id": "sinaa-parkinson2-q013",
+        "type": "mcq",
+        "isAi": false,
+        "question": "66 years old patient, a known case of parkinson's disease on L dopa, presented to Neurological Consultant Unit with blurred vision, agitation, nausen and vomiting, in this case:",
+        "options": [
+          "a- Peripheral nausea and vomiting may become less in presence of carbidopa",
+          "b- Agitation occurs due to stimulation of tubuloinfindibular pathway",
+          "c- Blurred vision was due to miosis.",
+          "d- Centrally stimulated nausea and vomiting may become less in presence of carbidopa."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح وجود الـ Carbidopa يمنع تحول الـ L-dopa إلى دوبامين بالـ periphery ، فـ يقل الغثيان والتقيؤ المحيطي (Peripheral nausea and vomiting). (ملاحظة: منطقة الـ CTZ تقع خارج حاجز الدماغ، والـ Carbidopa ما يعبر BBB، والتوسع بالحدقة mydriasis هو اللي يسبب غواش الرؤية مو التضيق miosis)"
+      },
+      {
+        "id": "sinaa-parkinson2-q014",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A 58-year-old male with Parkinson's disease treated with Amantadine presented to the clinic with urinary retention and a lace-like purplish discoloration on the skin of his lower limbs. What is the dermatological condition described, and how should his dose be adjusted if he develops renal impairment?",
+        "options": [
+          "a- Erythromelalgia; no dose adjustment needed",
+          "b- Livedo reticularis; dose should be reduced",
+          "c- Pulmonary infiltrate; dose should be increased",
+          "d- Livedo reticularis; contraindicated in renal impairment"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: دواء الـ Amantadine يسبب عرض جلدي مميز على شكل شبكة بنفسجية اسمه Livedo reticularis بالإضافة لاحتباس البول لأن عنده تأثير مضاد للكولين). وبما إن هذا الدواء ينطرح عن طريق الكلية (renally excreted) ، فـ لازم نقلل الجرعة dose should be reduced) بحالة ضعف الكلى"
+      },
+      {
+        "id": "sinaa-parkinson2-q015",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A 64-year-old patient with Parkinson's disease is prescribed Ropinirole. Later, he develops a respiratory infection and is prescribed Ciprofloxacin (a fluoroquinolone antibiotic). Which of the following best describes the expected drug interaction?",
+        "options": [
+          "a- Ciprofloxacin induces the metabolism of Ropinirole, decreasing its efficacy",
+          "b- Ciprofloxacin inhibits CYP450 1A2, increasing Ropinirole levels and requiring dose adjustment",
+          "c- Ropinirole blocks the antibacterial effect of Ciprofloxacin",
+          "d- Co-administration causes severe hypertensive crisis"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح المضادات الحيوية من عائلة الـ Fluoroquinolones وكذلك Cimetidine و Fluvoxamine) تثبط إنزيم الكبد CYP450 12 المسؤول عن تكسير دواء Ropinirole ، فـ يرتفع تركيز الـ Ropinirole بالدم ونحتاج نعدل جرعته"
+      },
+      {
+        "id": "sinaa-parkinson2-q016",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A 70-year-old male with advanced Parkinson's disease on Levodopa/Carbidopa therapy experiences sudden, severe \"off\" episodes of akinesia. Which of the following agents is a short-acting injectable dopamine agonist used specifically for temporary relief of these \"off\" periods?",
+        "options": [
+          "a- Rotigotine",
+          "b- Apomorphine",
+          "c- Pergolide",
+          "d- Safinamide"
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: دواء الـ Apomorphine هو مشتق من المورفين، يشتغل كـ dopamine agonist سريع وقصير المفعول يُعطى عن طريق .)temporary relief of off period of akinesia لإنقاذ المريض وتخفيف نوبات التوقف المفاجئ للحركة )injectable( الحق"
+      },
+      {
+        "id": "sinaa-parkinson2-q017",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding Rasagiline, which of the following statements is correct?",
+        "options": [
+          "a- It is metabolized to amphetamine-like substances causing severe insomnia",
+          "b- It is less potent than selegiline in preventing MPTP-induced parkinsonism",
+          "c- In mild hepatic impairment, the dose should be reduced to 0.5 mg daily",
+          "d- It is a reversible inhibitor of MAO-A and MAO-B"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: دواء الـ Rasagiline الجيل الثاني من MAO-B inhibitors) بحالة عجز الكبد البسيط (mild hepatic impairment لازم نقلل جرعته إلى 0.5 mg يومياً، ونتجنبه تماماً بعجز الكبد المتوسط والشديد. أما باقي الاختيارات فغلط لأن هو ما يتحول لأمفيتامين (في ما يسوي أرق وأقوى من الـ Selegiline"
+      },
+      {
+        "id": "sinaa-parkinson2-q018",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A new therapy in development for Parkinson's disease acts as an adjuvant to levodopa-carbidopa to reduce \"off\" episodes by selectively antagonizing adenosine A2A receptors. This drug is:",
+        "options": [
+          "a- Tavapadon",
+          "b- Dapansutrile",
+          "c- Istradefylline",
+          "d- Ambroxol"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح من الأدوية الحديثة قيد التطوير، دواء Istradefylline يشتغل عن طريق غلق مستقبلات الأدينوسين Adenosine A2A بشكل انتقائي حتى يقلل فترات التوقف (off episodes) كعلاج مساعد ويه Levodopa-carbidopa"
+      }
+    ]
+  },
+  "basim": {
+    "pka": [
+      {
+        "id": "basim-pka-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding the absorption of a drug, the following statements are true except:",
+        "options": [
+          "a- The absorption of the drug across the stomach is more efficient than across the intestine",
+          "b- atrophic gastritis and mal-absorption syndrome decrease rate of absorption of drugs.",
+          "c- High lipid/water partition coefficient increases absorption",
+          "d- Absorption of solutions is better than suspensions or tablets"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: السؤال يريد الجملة الخطأ (except) . الخيار الأول (A) هو الخطأ لأن الامتصاص بالأمعاء (intestine) يكون أكثر كفاءة بهواية من المعدة (stomach)، والسبب لأن الأمعاء بيها مساحة سطحية كلش كبيرة وتدفق دم عالي مقارنة بالمعدة. أما باقي الخيارات فهي صحيحة وموجودة نصاً بالمحاضرة."
+      },
+      {
+        "id": "basim-pka-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Clinical effectiveness of the drug often depends.",
+        "options": [
+          "a- maximum serum drug concentrations.",
+          "b- Nature of the drug formulations.",
+          "c- The time after administration required to reach peak concentration.",
+          "d- A and C."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح الخيار الرابع (A and C هو الصحيح لأن الفعالية السريرية للدواء (Clinical effectiveness) تعتمد غالباً على شغلتين أعلى تركيز يوصل إله الدواء بالدم (maximum serum drug concentrations) والوقت اللازم بعد .)time required to reach peak concentration( أخذ الدواء حتى يوصل لهذا التركيز الأعلى"
+      },
+      {
+        "id": "basim-pka-q003",
+        "type": "case",
+        "isAi": false,
+        "question": "Sarah, a 45-year-old female, has been diagnosed with hypertension and type 2 diabetes mellitus for the past five years. She has been prescribed multiple medications to manage her conditions, including an antihypertensive drug (Drug A) and an oral hypoglycemic agent (Drug B). Recently, Sarah has been experiencing worsening symptoms, such as increased blood pressure and elevated blood glucose levels, indicating poor control of her conditions. the physician decides to investigate the potential cause behind the lack of therapeutic response to the prescribed medications. The physician suspects that poor bioavailability of the drugs may be contributing to the suboptimal treatment outcome.\na- Define the bioavailability and mention the factors that affecting drug bioavailability.\nb- What strategies can be employed to address poor bioavailability due to gastrointestinal disturbances?",
+        "modelAnswer": "Answer (a):\nDefinition: Bioavailability is the rate and extent to which an administered drug reaches the systemic circulation. It is the percentage of drug that reaches systemic circulation in an unchanged form and becomes available for biological effect following administration by any route.\nFactors affecting drug bioavailability:\n1. First-pass hepatic metabolism.\n2. Lipid solubility of the drugs.\n3. Chemical instability (e.g., gastric pH or GI degradative enzymes).\n4. Nature of the drug formulations (particle size, salt form, crystal polymorphism, excipients).\n\nAnswer (b):\nTo overcome poor oral bioavailability and first-pass metabolism or GI degradation, alternative routes of administration should be used such as Intravenous (IV), Sublingual (SL), or Transdermal routes, and administering the drug in sufficient doses.",
+        "explanation": "التوضيح:\nفرع a: يطلب تعريف التوافر الحيوي (Bioavailability) وهو سرعة ومدى وصول الدواء للدورة الدموية بشكل غير متغير حتى ينطي مفعول، والعوامل الـ 4 اللي تأثر عليه هي: الأيض الكبدي الأولي (First-pass metabolism)، الذوبانية بالدهون، عدم الاستقرار الكيميائي بحموضة وإنزيمات المعدة، وطبيعة تركيبة الدواء.\nفرع b: شلون نعالج ضعف التوافر الحيوي الناتج عن مشاكل الجهاز الهضمي؟ المحاضرة تذكر إنه نغير طريقة الإعطاء (Route) وننطي الدواء عن طريق الوريد (IV) أو تحت اللسان (SL) أو لصقات جلدية (Transdermal) أو ننطيه بجرعات كافية."
+      },
+      {
+        "id": "basim-pka-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "[UNREADABLE] wings are true except:",
+        "options": [
+          "a- It's the percentage of drug that reach to systemic circulation in a changed form.",
+          "b- Its 100% after IV injection.",
+          "c- Oral bioavailability depends on amount absorbed and amount metabolized before reaching systemic circulation.",
+          "d- Nature of the drug formulations is one of the factors affecting oral bioavailability."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح: السؤال يريد العبارة الخطأ بخصوص الـ Bioavailability (All of the followings are true (except الخيار A هو الخطأ لأن التوافر الحيوي هو نسبة الدواء اللي توصل للدورة الدموية بشكل غير متغير (unchanged form) مو متغير changed form) مثل ما مكتوب بالسؤال. أما باقي الخيارات B و C و D كلها 100 صحيحة"
+      },
+      {
+        "id": "basim-pka-q005",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding the route of administration and rate of drug absorption, which of the following orders is correct from fastest to slowest?",
+        "options": [
+          "a- i.v. > i.m. > inhaled > oral > dermal.",
+          "b- i.v. > inhaled > i.m. > oral > dermal.",
+          "c- inhaled > i.v. > oral > i.m. > dermal.",
+          "d- i.v. > oral > inhaled > i.m. > dermal."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: ترتيب سرعة امتصاص الدواء حسب طريقة الإعطاء يبدي بالأسرع وهو الوريدي (i.v.) بالثواني، وراه الاستنشاق (inhaled) ، بعدين العضلي (i.m.) ، وراه الفموي (oral) ، وأبطأ شي الجلدي (dermal) ياخذ ساعات."
+      },
+      {
+        "id": "basim-pka-q006",
+        "type": "mcq",
+        "isAi": true,
+        "question": "All of the following statements regarding Henderson-Hasselbalch equation and drug ionization are true EXCEPT:",
+        "options": [
+          "a- Most drugs are either weak acids or weak bases.",
+          "b- Highly ionized drugs are poorly absorbed.",
+          "c- The lower the pka of a drug, the stronger the base.",
+          "d- Charged/uncharged ratio is determined by pH at the absorption site and the pka of the drug."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح العبارة الخطأ هي C، لأن كل ما تقل قيمة الـ pka للدواء معناه الحامض أقوى stronger the acid) مو القاعدة أقوى القاعدة تكون أقوى كل ما تزيد قيمة الـ pka."
+      },
+      {
+        "id": "basim-pka-q007",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following drugs undergoes significant first-pass hepatic metabolism during a single passage through the liver, limiting its oral efficacy?",
+        "options": [
+          "a- Penicillin G.",
+          "b- Propranolol and Nitroglycerin.",
+          "c- Insulin.",
+          "d- Inorganic iron."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الأدوية اللي تتكسر بشكل كبير بالكبد قبل لا توصل للدم (First-pass hepatic metabolism) مثل ما مذكور بالمحاضرة هي البروبرانولول (propranolol) ، الليدوكائين (lidocaine) ، والنايتروغليسرين (nitroglycerin)، ولهذا فعاليتهم عن طريق الفم محدودة."
+      },
+      {
+        "id": "basim-pka-q008",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Two related drugs are said to be \"Bioequivalent\" if they show:",
+        "options": [
+          "a- Comparable efficacy and safety only.",
+          "b- Comparable bioavailability and similar times to achieve peak blood concentrations.",
+          "c- Identical chemical structure and excipients.",
+          "d- 100% bioavailability after oral administration."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح نكول على دوايين إنهم متكافئين حيوياً (Bioequivalent) إذا جان عدهم توافر حيوي متقارب (comparable .)peak blood concentrations( ووقت متشابه حتى يوصلون لأعلى تركيز بالدم bioavailability"
+      },
+      {
+        "id": "basim-pka-q009",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Regarding the absorption of iron, which of the following statements is TRUE?",
+        "options": [
+          "a- Organic iron is better absorbed than inorganic iron.",
+          "b- Ferric salts are more absorbed than ferrous salts.",
+          "c- Vitamin C decreases the absorption of iron.",
+          "d- Ferrous salts are more absorbed than ferric salts, and vitamin C increases iron absorption."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح: أملاح الحديدوز (Ferrous salts) تمتص أحسن من أملاح الحديديك Ferric) ، وفيتامين C يزيد من امتصاص الحديد لأنه يحافظ عليه بصيغة الفيروس، وكذلك الحديد غير العضوي يمتص أحسن من العضوي."
+      }
+    ],
+    "diuretics1": [
+      {
+        "id": "basim-diuretics1-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "....relieve pulmonary congestion and peripheral edema in patients with heart failure.",
+        "options": [
+          "a- Captopril.",
+          "b- Furosemide.",
+          "c- Hydrochlorthiazide.",
+          "d- Valsartan."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: الفيروسيمايد (Furosemide) هو من مجموعة الـ Loop diuretics ، ومن استخداماته السريرية الرئيسية تخفيف الاحتقان الرئوي (Pulmonary congestion والوذمة المحيطية الناتجة عن فشل القلب الاحتقاني (CHF) ، وحتى بجرعات قليلة يسبب توسع بالأوردة ويقلل الضغط على الرئة والقلب."
+      },
+      {
+        "id": "basim-diuretics1-q002",
+        "type": "case",
+        "isAi": false,
+        "question": "J.is a 44 years old man with previous history of poorly controlled hypertension on amlodipine 5 mg daily. The physician suggests adding a thiazide diuretic to his regimen for better control.\na- Explain the benefits of thiazide diuretics in lowering blood pressure?\nb- Numerate only 3 adverse effects of thiazide diuretics.",
+        "modelAnswer": "a- Benefits in lowering blood pressure:\n• Early effect (Diuresis): Inhibit Na+/Cl− co-transporter in DCT (inhibiting ~10% of filtered Na+, causing modest diuresis, which decreases blood volume and cardiac output (COP)).\n• Late effect (Vasodilation): Reduce peripheral vascular resistance (PVR) by relaxation of arteriolar smooth muscle and decreasing the response of resistance blood vessels to circulating catecholamines.\n\nb- Three adverse effects of thiazide diuretics (any 3 of the following):\n• Hypokalemia (and risk of arrhythmias).\n• Hyperglycemia (diabetogenic potential).\n• Hyperuricemia (precipitation of gout) / Hyperlipidemia / Hypercalcemia / Hyponatremia / Impotence.",
+        "explanation": "التوضيح: التيازايد ينزل الضغط بطريقتين بالبداية يطلع السوائل والأملاح فيقل حجم الدم وضخ القلب (COP)، وبعدين على المدى الطويل يرخي العضلات الملساء للشرايين فيقلل المقاومة المحيطية (PVR) . ومن أشهر أعراضه الجانبية هبوط البوتاسيوم، وارتفاع السكر، وارتفاع اليورك أسد والدهون."
+      },
+      {
+        "id": "basim-diuretics1-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": ".............is a non sulpha diuretic with ototoxic adverse effect.",
+        "options": [
+          "a- Aminoglycosides.",
+          "b- Amphotericin B.",
+          "c- Ethacrynic acid.",
+          "d- Bumetanide."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الـ Ethacrynic acid هو المدر الوحيد من مجموعة الـ Loop diuretics اللي تركيبته الكيميائية ما بيها سلفا (Non-sulfa drug)، وبنفس الوقت يسبب تسمم بالأذن (Ototoxicity) وممكن يكون دائم (ملاحظة: الأمينوكلايكوسايد والأمفوتيريسين B هم صح يسوون تسمم أذن بس مو مدرات بول) ."
+      },
+      {
+        "id": "basim-diuretics1-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": ".......act as antihypertensive at subdiuretic dose.",
+        "options": [
+          "a- Spironolactone.",
+          "b- Eplerenone.",
+          "c- Indapamide.",
+          "d- Amiloride."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح دواء الـ Indapamide يشتغل كخافض للضغط حتى بجرعات قليلة أقل من جرعة الإدرار (Subdiuretic dose لأن عنده تأثير موسع للأوعية الدموية ويقلل استجابة الشرايين للكاتيكولامينات"
+      },
+      {
+        "id": "basim-diuretics1-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "............is a diuretic drug that used for treatment of emergency hypertension.",
+        "options": [
+          "a- Metoprolol",
+          "b- Thiazide diuretics",
+          "c- Metolazone.",
+          "d- Frusemide"
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح الفروسيمايد (Frusemide) والـ Loop diuretics بشكل عام ما نستخدمهم هواي لعلاج الضغط المزمن العادي، لكن نستخدمهم بحالات خاصة جداً مثل ارتفاع الضغط الطارئ Hypertensive emergencies) أو الضغط المصاحب لأمراض الكلى."
+      },
+      {
+        "id": "basim-diuretics1-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "The following drugs are not effective in low GFR (20ml/minute) except:",
+        "options": [
+          "a- Metazolone",
+          "b- Indapamide",
+          "c- Clopamide",
+          "d- Chlorthalidone"
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح كل أدوية الثيازايد وشبيهاتها تفقد فعاليتها إذا جان معدل الترشيح الكبيبي (GFR) قليل (20) مل / دقيقة أو أقل، ما عدا دواء الـ Metolazone (مكتوب بالمحاضرة Metazolone) يبقى فعال ويفيد بحالات القصور الكلوي المتوسط"
+      },
+      {
+        "id": "basim-diuretics1-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "......is a thiazide-related diuretic with an antihypertensive effect at subdiuretic dose.",
+        "options": [
+          "a- Hydrochlorthiazide.",
+          "b- Bendrofluzide",
+          "c- Frusemide.",
+          "d- Indapamide."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح الـ Indapamide مصنف بالمحاضرة ضمن مجموعة الـ Thiazide-related agents ، ويتميز بقدرته على خفض ضغط الدم بجرعة أقل من جرعة الإدرار (Subdiuretic dose بسبب تأثيره الموسع للأوعية الدموية."
+      },
+      {
+        "id": "basim-diuretics1-q008",
+        "type": "case",
+        "isAi": false,
+        "question": "A 55 year-old man has a history of diabetes and hypertension. Despite five different antihypertensive drugs, his clinical blood pressure is 170/95 mm Hg; has mild dyspnoea on exertion oedema on examination, he has been taking frusemide 80 mg for 1 year, now at clinic hydrochlothiazide 25mg daily is [UNREADABLE] for better control of blood pressure and to treat the symptoms of volume overload.\nA- Mention the mechanism of action of frusemide.",
+        "modelAnswer": "Frusemide (a loop diuretic) binds to and inhibits the Na+/K+/2Cl− co-transporter along the luminal membrane in the thick ascending limb of the loop of Henle (TAL), which is its major site of action. This decreases the reabsorption of Na+, K+, Cl−, and water (inhibiting about 25% of filtered NaCl), leading to potent diuresis. (To reach its site of action in the tubular lumen, it must first be secreted across the proximal tubule via the organic anion transporter [OAT]).",
+        "explanation": "التوضيح آلية عمل الفروسيمايد هي الارتباط وتثبيط الناقل المشترك Na+/K+/2Cl− co-transporter الموجود بالجزء الصاعد السميك من التواء هنلي (Thick ascending loop of Henle)، وهذا الشي يمنع إعادة امتصاص 25% من الصوديوم المفلتر ويسبب إدرار قوي للبول"
+      },
+      {
+        "id": "basim-diuretics1-q009",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 59-year-old male with a history of congestive heart failure is admitted for worsening edema and shortness of breath. He is started on parenteral furosemide 80 mg twice daily to relieve his symptoms. After two days of treatment, he complains of ringing in his ears (tinnitus) and a sensation of fullness in both ears. Otoscopic examination is normal. His renal function is stable, and electrolytes are within normal limits. The physician suspects furosemide-induced ototoxicity. Which of the following is true about furosemide-induced ototoxicity?",
+        "options": [
+          "a- It is usually irreversible and leads to hearing loss.",
+          "b- It is dose-related and often permanent even after stopping or reducing the drug.",
+          "c- High dose intravenous administration and pre-existing renal impairment increase the risk of ototoxicity.",
+          "d- None of the above"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: التسمم الأذني (Ototoxicity) الناتج عن الفروسيمايد يعتمد على الجرعة وغالباً يكون مؤقت (Transient) ويروح من نوقف العلاج ( عكس الـ Ethacrynic acid اللي يكون دائم . ويزداد خطر حدوثه مع الحقن الوريدي السريع وبجرعات عالية (Rapid IV bolus)، أو وجود قصور كلوي (Renal impairment)، أو استخدامه ويه أدوية ثانية تضر الأذن مثل الأمينوكلايكوسايد ."
+      },
+      {
+        "id": "basim-diuretics1-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "..........is a moderate efficacy diuretic that acts as antihypertensive at sub diuretic dose:",
+        "options": [
+          "a- Indapamide.",
+          "b- Chlorothiazide.",
+          "c- Bendrofluzide.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الـ Indapamide هو مدر متوسط الفعالية (Moderate efficacy diuretic) ينتمي لمجموعة شبيهات الثيازايد، ويتميز بأنه يخفض الضغط بجرعة أقل من جرعة الإدرار (Subdiuretic dose) ."
+      },
+      {
+        "id": "basim-diuretics1-q011",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following loop diuretics has the highest oral bioavailability (~90%), longest half-life (6 hours), and is predominantly eliminated by hepatic metabolism?",
+        "options": [
+          "a- Furosemide.",
+          "b- Bumetanide.",
+          "c- Torsemide.",
+          "d- Ethacrynic acid."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح: دواء الـ Torsemide يتميز عن الفروسيمايد بإن توافره الحيوي بالفم عالي وثابت (90%) وما يتأثر بالأكل، وعمر النصف مالته أطول (6) ساعات مقارنة بساعتين للفروسيمايد)، ويتم التخلص منه بشكل أساسي عن طريق الكبد (CYP2C9) مو الكلية."
+      },
+      {
+        "id": "basim-diuretics1-q012",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A patient hospitalized with acute decompensated heart failure has been taking oral furosemide 40 mg daily at home. According to clinical dosing guidelines, what is the appropriate initial intravenous (IV) dose of furosemide upon admission?",
+        "options": [
+          "a- 10-20 mg IV.",
+          "b- 40 mg IV.",
+          "c- 80-100 mg IV.",
+          "d- 200 mg IV."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح للمريض اللي يدخل للمستشفى وعنده احتباس سوائل حاد وكان ياخذ فروسيمايد فموي بالبيت الجرعة الوريدية الأولية اللازمة لازم تكون ضعفين إلى ضعفين ونص times جرعته الفموية المزمنة؛ وبما إنه ياخذ 40 ملغ فنضربها في 2 إلى 2.5 فتطلع الجرعة المناسبة 80 إلى 100 ملغ بالوريد"
+      },
+      {
+        "id": "basim-diuretics1-q013",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following diuretics is clinically useful in treating idiopathic hypercalciuria (recurrent calcium renal stones) because it decreases urinary calcium excretion?",
+        "options": [
+          "a- Furosemide.",
+          "b- Hydrochlorothiazide.",
+          "c- Bumetanide.",
+          "d- Ethacrynic acid."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح عكس الـ Loop diuretics اللي تزيد طرح الكالسيوم بالبول، مدرات الثيازايد (مثل Hydrochlorothiazide) تحفز إعادة امتصاص الكالسيوم بالأنبوب الملتوي البعيد (DCT) فتقلل طرحه بالبول، ولهذا نستخدمها لعلاج حصى الكلى المتكررة الناتجة عن زيادة الكالسيوم بالبول (Idiopathic hypercalciuria)."
+      },
+      {
+        "id": "basim-diuretics1-q014",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Co-administration of NSAIDs with loop diuretics reduces their diuretic and natriuretic efficacy primarily by:",
+        "options": [
+          "a- Competing for proximal tubular secretion via OAT.",
+          "b- Inhibiting the synthesis of renal vasodilator prostaglandins.",
+          "c- Increasing hepatic metabolism of loop diuretics.",
+          "d- Enhancing aldosterone secretion in the collecting duct."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح: المسكنات (NSAIDs) تقلل استجابة الكلية لمدرات العروة Loop diuretics) لأنها تمنع تصنيع البروستاغلاندين الموسع للأوعية الكلوية (Vasodilator (PG). بينما دواء Probenecid هو اللي يمنع إفرازهم بالأنبوب القريب OAT)."
+      },
+      {
+        "id": "basim-diuretics1-q015",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A patient receiving a loop diuretic shows no diuretic response to the initial dose due to the \"threshold effect.\" What is the most appropriate clinical action to achieve diuresis?",
+        "options": [
+          "a- Increase the dosing frequency using the same sub-threshold dose.",
+          "b- Increase the single dose until the threshold concentration is exceeded.",
+          "c- Administer the drug with a high-fat meal to improve absorption.",
+          "d- Add an NSAID to prolong the half-life of the diuretic."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح مدرات العروة تخضع لقانون العتبة (Threshold effect) ، يعني إذا الجرعة ما وصلت لتركيز العتبة بالدم ما راح يصير أي إدرار نهائياً، وإذا زيدنا عدد مرات أخذ نفس الجرعة القليلة هم ما راح نستفاد شي؛ الحل الصحيح هو زيادة مقدار الجرعة الواحدة حتى تعبر تركيز العتبة"
+      }
+    ],
+    "diuretics2": [
+      {
+        "id": "basim-diuretics2-q001",
+        "type": "mcq",
+        "isAi": false,
+        "question": "........is a direct aldosterone antagonism used in patient with advanced heart disease",
+        "options": [
+          "a- Amrinone.",
+          "b- Digoxin.",
+          "c- Spironolactone.",
+          "d- Metoprolol."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الـ Spironolactone هو دواء مدرر يشتغل كـ Aldosterone antagonist بشكل مباشر يتنافس ويه هرمون الألدوستيرون على مستقبلاته ، ويُستخدم بعلاج الحالات المتقدمة من عجز القلب (CHF) والوذمة المستعصية."
+      },
+      {
+        "id": "basim-diuretics2-q002",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding the uses of spironolactone, all of the followings are true except:",
+        "options": [
+          "a- Used in Polycystic ovary syndrome: to stimulate androgen receptors and stimulate steroid synthesis.",
+          "b- More useful in refractory edema which is associated with hyperaldosteronism in cases of liver cirrhosis, CHF and nephrotic syndrome.",
+          "c- Used in Resistant HT",
+          "d- It is used (as K-sparing) to counteract the K+ loss due to thiazides or loop diuretics."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح السؤال يريد الجملة الخطأ (except). النقطة (a) خطأ لأن الـ Spironolactone بمتلازمة تكيس المبايض (PCOS) يسوي تثبيط وغلق لمستقبلات الأندروجين ويمنع تصنيع الستيرويدات blocks androgen receptors and inhibits steroid synthesis)، مو يحفزهن (stimulate) مثل ما مكتوب بالخيار"
+      },
+      {
+        "id": "basim-diuretics2-q003",
+        "type": "mcq",
+        "isAi": false,
+        "question": "............is useful in refractory edema which is associated with hyperaldosteronism in cases of liver cirrhosis and nephrotic syndrome.",
+        "options": [
+          "a- Aldosterone.",
+          "b- Mannitol.",
+          "c- Spironolactone.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح نصاً موجودة بالمحاضرة من ضمن استخدامات الـ Spironolactone إنه كلش مفيد بالوذمة المستعصية (refractory edema المصاحبة لزيادة الألدوستيرون بحالات تشمع الكبد (liver cirrhosis) وعجز القلب والمتلازمة الكلوية (nephrotic syndrome)."
+      },
+      {
+        "id": "basim-diuretics2-q004",
+        "type": "mcq",
+        "isAi": false,
+        "question": "......is an aldosterone antagonist diuretic with a potassium sparing effect.",
+        "options": [
+          "a- Triamterene",
+          "b- Amiloride.",
+          "c- Eplerenone.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 2,
+        "explanation": "Aldosterone وبالتحديد يصنف ضمن الـ Potassium-sparing diuretics هو من جماعة الـ Eplerenone التوضيح الـ aldosterone مو کے Na+ channel inhibitors يشتغلون كـ Amiloride والـ Triamterene بينما الـ ،antagonists antagonists"
+      },
+      {
+        "id": "basim-diuretics2-q005",
+        "type": "mcq",
+        "isAi": false,
+        "question": "..........is a diuretic drug that used in Polycystic ovary syndrome where blocks androgen receptors and inhibits steroid synthesis.",
+        "options": [
+          "a- Tolvaptan.",
+          "b- Empagliflozin.",
+          "c- Acetazolamide.",
+          "d- Spironolactone."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح نفس الفكرة مال السؤال الثاني الـ Spironolactone يُستخدم بمتلازمة تكيس المبايض (PCOS) لأنه يغلق مستقبلات الأندروجين ويثبط تصنيع الستيرويدات"
+      },
+      {
+        "id": "basim-diuretics2-q006",
+        "type": "mcq",
+        "isAi": false,
+        "question": "Regarding eplerenone, all of the followings are true except:",
+        "options": [
+          "a- Hyperkalemia and sex hormone-related side effects appear to be lower than with spironolactone.",
+          "b- Mild dose dependent increases in cholesterol",
+          "c- Elevated serum transaminases and Thyroid-stimulating hormone was reported.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح كل النقاط الثلاثة (a) مذكورة نصاً بالمحاضرة كآثار جانبية وخصائص صحيحة للـ Eplerenone، وبما إن السؤال يطلب الاستثناء (except) وماكو أي وحدة بيهن خطأ، فالجواب الصحيح هو None of the above)"
+      },
+      {
+        "id": "basim-diuretics2-q007",
+        "type": "mcq",
+        "isAi": false,
+        "question": "...............is the first of a new class of drugs known as selective aldosterone receptor antagonists (SARA).",
+        "options": [
+          "a- Spirinlactone.",
+          "b- Eplerenone.",
+          "c- Clopamide",
+          "d- Chlorthalidone."
+        ],
+        "correctAnswer": 1,
+        "explanation": "Selective Aldosterone Receptor Antagonists هو أول دواء من فئة جديدة تُعرف بـ Eplerenone التوضيح الـ (SARA) لأنه يرتبط بمستقبلات الألدوستيرون بانتقائية عالية وما يأثر على باقي مستقبلات الهرمونات الستيرويدية."
+      },
+      {
+        "id": "basim-diuretics2-q008",
+        "type": "mcq",
+        "isAi": false,
+        "question": ".is an Osmotic diuretic.",
+        "options": [
+          "a- Mannitol.",
+          "b- Acetazolamide.",
+          "c- Amiloride.",
+          "d- Spirinlactone."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الـ Mannitol هو المثال الرئيسي والوحيد المذكور بالمحاضرة على مجموعة المدررات التناضحية Osmotic diuretics)"
+      },
+      {
+        "id": "basim-diuretics2-q009",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 33-year-old male is brought to the emergency department after a motorcycle accident. He is unconscious. A CT scan shows signs of cerebral edema and increased intracranial pressure. The neurosurgeon decides to initiate medical management to reduce intracranial pressure before possible surgical intervention. What is the drug of choice to decrease intracranial pressure in this patient?",
+        "options": [
+          "a- Furosemide",
+          "b- Dexamethasone",
+          "c- Mannitol",
+          "d- Phenytoin"
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح المريض متعرض لحادث وعنده وذمة دماغية وارتفاع بضغط الدماغ (increased (ICT)، ومن أهم استخدامات الـ Mannitol بالمحاضرة هو تقليل ضغط الدماغ بحالات إصابات الرأس (To reduce ICT in head injury عن طريق سحب السوائل بخاصيته التناضحية"
+      },
+      {
+        "id": "basim-diuretics2-q010",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 50-year-old female patient with a history of hypertension and heart failure presents to her primary care physician complaining of worsening edema in her lower extremities. The patient is currently on a combination therapy of an angiotensin-converting enzyme (ACE) inhibitor and a beta-blocker for her heart failure. The physician decides to add spironolactone to the patient's medication regimen. Before initiating spironolactone therapy, it is important to consider any side effect to the use of this medication. Which of the following is an adverse effect of spironolactone diuretics?",
+        "options": [
+          "a- Hypokalemia.",
+          "b- menstrual irregularities.",
+          "c- Fluid overload.",
+          "d- None of the above."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Spironolactone يسبب ارتفاع بالبوتاسيوم (Hyperkalemia) مو انخفاض، وبما إنه غير انتقائي ويأثر على مستقبلات الهرمونات الجنسية، فمن آثاره الجانبية عند النساء اضطرابات الدورة الشهرية (Menstrual irregularities) وعند الرجال التثدي Gynaecomastia)"
+      },
+      {
+        "id": "basim-diuretics2-q011",
+        "type": "mcq",
+        "isAi": false,
+        "question": "A 43-year-old woman presents to the clinic with complaints of increased intraocular pressure diagnosed as glaucoma. She has been prescribed acetazolamide to help reduce her intraocular pressure. What is the primary mechanism of action of acetazolamide in reducing intraocular pressure?",
+        "options": [
+          "a- Beta-adrenergic receptor blockade",
+          "b- Decreasing aqueous humor production by inhibiting carbonic anhydrase",
+          "c- Increasing outflow of aqueous humor through trabecular meshwork",
+          "d- Acting as a muscarinic receptor agonist to constrict the pupil."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح الـ Acetazolamide يثبط إنزيم الـ Carbonic anhydrase بالعين، وهذا الشي يقلل من تكوين وإفراز الخلط المائي Glaucoma( بحالات الزرق )IOP( وبالتالي ينزل ضغط العين decreased formation of aqueous humor("
+      },
+      {
+        "id": "basim-diuretics2-q012",
+        "type": "mcq",
+        "isAi": false,
+        "question": ".is a sodium- glucose co trasporter 2 inhibitorthat reduce the reabsorption of glucose and sodium on the proximal tubule:",
+        "options": [
+          "a- Mannitol.",
+          "b- Amiloride.",
+          "c- Spironolactone.",
+          "d- Empagliflozin."
+        ],
+        "correctAnswer": 3,
+        "explanation": "التوضيح الـ Empagliflozin ويا الـ Dapagliflozin) هم أدوية من عائلة مثبطات ناقل الصوديوم - جلوكوز الثاني (SGLT2 inhibitors) واللي تقلل إعادة امتصاص السكر والصوديوم بالأنبوب القريب (proximal tubule)"
+      },
+      {
+        "id": "basim-diuretics2-q013",
+        "type": "mcq",
+        "isAi": true,
+        "question": "............is a selective non-steroidal mineralocorticoid receptor antagonist (nsMRA) approved for chronic kidney disease associated with type 2 diabetes and heart failure with LVEF≥40%",
+        "options": [
+          "a- Spironolactone.",
+          "b- Eplerenone.",
+          "c- Finerenone.",
+          "d- Amiloride."
+        ],
+        "correctAnswer": 2,
+        "explanation": "التوضيح الـ Finerenone يتميز عن البقية إنه Non-steroidal) وانتقائي، ويُستخدم لحماية القلب والكلى بمرضى السكري النوع الثاني وعجز القلب، وكونه دواء حديث بالمحاضرة كلش مهم بالامتحان"
+      },
+      {
+        "id": "basim-diuretics2-q014",
+        "type": "mcq",
+        "isAi": true,
+        "question": "Which of the following potassium-sparing diuretics is 10 times more potent than triamterene, decreases calcium excretion, and can be used as an aerosol in cystic fibrosis?",
+        "options": [
+          "a- Amiloride.",
+          "b- Spironolactone.",
+          "c- Eplerenone.",
+          "d- Acetazolamide."
+        ],
+        "correctAnswer": 0,
+        "explanation": "التوضيح الـ Amiloride أقوى بـ 10 مرات من الـ Triamterene ، ويقلل طرح الكالسيوم، ويُستخدم كبخاخ (aerosol) لتحسين إفرازات الجهاز التنفسي بمرض التليف الكيسي (cystic fibrosis ، وهم يعالج السكري الكاذب الناتج عن الليثيوم."
+      },
+      {
+        "id": "basim-diuretics2-q015",
+        "type": "mcq",
+        "isAi": true,
+        "question": "A 29-year-old hiker plans to climb a high-altitude mountain and asks for prophylaxis against acute mountain sickness. Which diuretic is indicated for this condition by causing metabolic acidosis and stimulating ventilation?",
+        "options": [
+          "a- Mannitol.",
+          "b- Acetazolamide.",
+          "c- Tolvaptan.",
+          "d- Finerenone."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح من الاستخدامات السريرية المهمة للـ Acetazolamide هي الوقاية وعلاج داء المرتفعات الحاد (Acute mountain sickness) ، بالإضافة للصرع وقلونة البول بحالات التسمم بالساليسيلات"
+      },
+      {
+        "id": "basim-diuretics2-q016",
+        "type": "mcq",
+        "isAi": true,
+        "question": ".......are antagonists of AVP-2 receptors in the kidney that promote solute-free water excretion (aquaretics) to correct hyponatremia.",
+        "options": [
+          "a- SGLT2 inhibitors.",
+          "b- Carbonic anhydrase inhibitors.",
+          "c- Vaptans (e.g., Tolvaptan).",
+          "d- Osmotic diuretics."
+        ],
+        "correctAnswer": 2,
+        "explanation": "ح مي صافي بدون أملاح عن التوضيح: عائلة الـ Vaptans مثل الـ Tolvaptan والـ Conivaptan تُسمى Aquaretics لأنها تطرح . طريق غلق مستقبلات الـ 2-AVP ، فتفيد بعلاج نقص الصوديوم بالدم (hyponatremia)."
+      },
+      {
+        "id": "basim-diuretics2-q017",
+        "type": "mcq",
+        "isAi": true,
+        "question": "What is a major safety advantage of SGLT2 inhibitors (such as Dapagliflozin and Empagliflozin) compared to other conventional diuretics?",
+        "options": [
+          "a- They cause severe hyperkalemia.",
+          "b- They do not cause electrolyte imbalances.",
+          "c- They are given exclusively via the IV route.",
+          "d- They strongly inhibit hepatic CYP3A4 enzymes."
+        ],
+        "correctAnswer": 1,
+        "explanation": "التوضيح بالمحاضرة ذاكر نقطة أمان كلش مهمة تميز الـ SGLT2 inhibitors عن باقي المدررات، وهي إنها ما تسبب خلل بالشوارد والأملاح بالجسم (they do not cause electrolyte imbalances)"
+      }
+    ]
+  }
+};
+
+/* =====================================
+   LOCAL STORAGE
+   ===================================== */
+const STORAGE_KEY = "al_witify_pharmacology_progress_v1";
+const SOUND_PREF_KEY = "al_witify_pharmacology_sound_v1";
+
+let progressState = {};
+let soundEnabled = true;
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      progressState = {};
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      progressState = parsed;
+    } else {
+      progressState = {};
+    }
+  } catch (e) {
+    progressState = {};
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+  } catch (e) {
+    // Ignore storage quota / private mode errors so session continues seamlessly
+  }
+}
+
+function loadSoundPreference() {
+  try {
+    const saved = localStorage.getItem(SOUND_PREF_KEY);
+    if (saved === "false") {
+      soundEnabled = false;
+    }
+  } catch (e) {
+    soundEnabled = true;
+  }
+  updateSoundButtonUI();
+}
+
+function saveSoundPreference() {
+  try {
+    localStorage.setItem(SOUND_PREF_KEY, String(soundEnabled));
+  } catch (e) {
+    // Ignore storage error
+  }
+}
+
+/* =====================================
+   PROGRESS MANAGEMENT
+   ===================================== */
+function getLectureQuestions(docKey, lecKey) {
+  return (quizData[docKey] && quizData[docKey][lecKey]) ? quizData[docKey][lecKey] : [];
+}
+
+function getLectureProgress(docKey, lecKey) {
+  const questions = getLectureQuestions(docKey, lecKey);
+  const total = questions.length;
+  let answered = 0;
+  for (let i = 0; i < total; i++) {
+    const record = progressState[questions[i].id];
+    if (record && record.answered === true) {
+      answered++;
+    }
+  }
+  return { answered, total };
+}
+
+function getDoctorProgress(docKey) {
+  const doc = DOCTOR_META.find(d => d.key === docKey);
+  if (!doc) return { answered: 0, total: 0 };
+  let answered = 0;
+  let total = 0;
+  for (const lec of doc.lectures) {
+    const p = getLectureProgress(docKey, lec.key);
+    answered += p.answered;
+    total += p.total;
+  }
+  return { answered, total };
+}
+
+function getGlobalProgress() {
+  let answered = 0;
+  let total = 0;
+  for (const doc of DOCTOR_META) {
+    const p = getDoctorProgress(doc.key);
+    answered += p.answered;
+    total += p.total;
+  }
+  return { answered, total };
+}
+
+function updateProgressBar() {
+  if (!currentDocKey || !currentLecKey) return;
+  const { answered, total } = getLectureProgress(currentDocKey, currentLecKey);
+  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+  const counterEl = document.getElementById("quizCounter");
+  const fillEl = document.getElementById("quizProgressFill");
+  const barEl = document.getElementById("quizProgressBar");
+  const completedEl = document.getElementById("quizCompletedBadge");
+
+  if (counterEl) counterEl.textContent = `${answered}/${total}`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (barEl) barEl.setAttribute("aria-valuenow", String(pct));
+  if (completedEl) {
+    if (total > 0 && answered === total) {
+      completedEl.classList.remove("hidden");
+    } else {
+      completedEl.classList.add("hidden");
+    }
+  }
+}
+
+function updateHomeProgress() {
+  const global = getGlobalProgress();
+  const globalBadge = document.getElementById("globalProgressBadge");
+  if (globalBadge) {
+    globalBadge.textContent = `${global.answered}/${global.total}`;
+  }
+
+  for (const doc of DOCTOR_META) {
+    const p = getDoctorProgress(doc.key);
+    const pct = p.total > 0 ? Math.round((p.answered / p.total) * 100) : 0;
+    const countEl = document.querySelector(`[data-doc-progress="${doc.key}"]`);
+    const fillEl = document.querySelector(`[data-doc-fill="${doc.key}"]`);
+    if (countEl) countEl.textContent = `${p.answered}/${p.total} Questions`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+  }
+}
+
+function updateDoctorProgress() {
+  if (!currentDocKey) return;
+  const doc = DOCTOR_META.find(d => d.key === currentDocKey);
+  if (!doc) return;
+
+  const docProg = getDoctorProgress(currentDocKey);
+  const badge = document.getElementById("doctorProgressBadge");
+  if (badge) badge.textContent = `${docProg.answered}/${docProg.total}`;
+
+  for (const lec of doc.lectures) {
+    const p = getLectureProgress(currentDocKey, lec.key);
+    const pct = p.total > 0 ? Math.round((p.answered / p.total) * 100) : 0;
+    const countEl = document.querySelector(`[data-lec-progress="${lec.key}"]`);
+    const fillEl = document.querySelector(`[data-lec-fill="${lec.key}"]`);
+    const compEl = document.querySelector(`[data-lec-completed="${lec.key}"]`);
+    if (countEl) countEl.textContent = `${p.answered}/${p.total}`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (compEl) {
+      if (p.total > 0 && p.answered === p.total) {
+        compEl.classList.remove("hidden");
+      } else {
+        compEl.classList.add("hidden");
+      }
+    }
+  }
+}
+
+/* =====================================
+   AUDIO FEEDBACK
+   ===================================== */
+let audioCtx = null;
+
+function getAudioContext() {
+  if (audioCtx) return audioCtx;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  try {
+    audioCtx = new Ctx();
+  } catch (e) {
+    audioCtx = null;
+  }
+  return audioCtx;
+}
+
+function playFeedbackSound(isCorrect) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    if (isCorrect) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.085);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.linearRampToValueAtTime(205, now + 0.16);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    }
+  } catch (e) {
+    // Never let audio errors interrupt quiz flow
+  }
+}
+
+function updateSoundButtonUI() {
+  const btn = document.getElementById("soundToggleBtn");
+  const icon = document.getElementById("soundIcon");
+  const label = document.getElementById("soundLabel");
+  if (!btn || !icon || !label) return;
+  if (soundEnabled) {
+    btn.classList.remove("muted");
+    icon.textContent = "🔊";
+    label.textContent = "الصوت";
+    btn.setAttribute("aria-pressed", "true");
+  } else {
+    btn.classList.add("muted");
+    icon.textContent = "🔇";
+    label.textContent = "مكتوم";
+    btn.setAttribute("aria-pressed", "false");
+  }
+}
+
+/* =====================================
+   HEART PARTICLE EFFECT
+   ===================================== */
+const HEART_COLORS = ["#B96D60", "#C58F82", "#D9B99B", "#8D6E63", "#E4A894"];
+const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+let lastHeartTime = 0;
+
+function spawnHeartParticles(x, y) {
+  if (prefersReducedMotion && prefersReducedMotion.matches) return;
+  const now = performance.now();
+  if (now - lastHeartTime < 45) return;
+  lastHeartTime = now;
+
+  const count = 4;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("span");
+    el.className = "heart-particle";
+    el.textContent = "♥";
+    el.setAttribute("aria-hidden", "true");
+
+    const color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+    const size = 11 + Math.floor(Math.random() * 8);
+    const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.7;
+    const dist = 34 + Math.random() * 34;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    const rot = Math.round((Math.random() - 0.5) * 44) + "deg";
+    const dur = 640 + Math.floor(Math.random() * 240);
+
+    el.style.color = color;
+    el.style.fontSize = size + "px";
+    el.style.setProperty("--x0", (x - size / 2) + "px");
+    el.style.setProperty("--y0", (y - size / 2) + "px");
+    el.style.setProperty("--x1", (x - size / 2 + dx) + "px");
+    el.style.setProperty("--y1", (y - size / 2 + dy) + "px");
+    el.style.setProperty("--rot", rot);
+    el.style.setProperty("--dur", dur + "ms");
+
+    document.body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove(), { once: true });
+    setTimeout(() => { if (el.parentNode) el.remove(); }, dur + 120);
+  }
+}
+
+/* =====================================
+   NAVIGATION
+   ===================================== */
+let currentDocKey = null;
+let currentLecKey = null;
+
+function showLevel(level) {
+  const viewHome = document.getElementById("viewHome");
+  const viewDoctor = document.getElementById("viewDoctor");
+  const viewQuiz = document.getElementById("viewQuiz");
+
+  viewHome.classList.toggle("hidden", level !== 1);
+  viewDoctor.classList.toggle("hidden", level !== 2);
+  viewQuiz.classList.toggle("hidden", level !== 3);
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function navigateToHome() {
+  currentDocKey = null;
+  currentLecKey = null;
+  updateHomeProgress();
+  showLevel(1);
+}
+
+function navigateToDoctor(docKey) {
+  const doc = DOCTOR_META.find(d => d.key === docKey);
+  if (!doc) return;
+  currentDocKey = docKey;
+  currentLecKey = null;
+  renderDoctorLectures(doc);
+  updateDoctorProgress();
+  showLevel(2);
+}
+
+function navigateToLecture(docKey, lecKey) {
+  const doc = DOCTOR_META.find(d => d.key === docKey);
+  if (!doc) return;
+  const lec = doc.lectures.find(l => l.key === lecKey);
+  if (!lec) return;
+
+  currentDocKey = docKey;
+  currentLecKey = lecKey;
+
+  const titleEl = document.getElementById("quizLectureTitle");
+  if (titleEl) {
+    titleEl.textContent = `${doc.nameAr} • ${lec.title}`;
+  }
+
+  renderQuizFeed(docKey, lecKey);
+  updateProgressBar();
+  showLevel(3);
+}
+
+/* =====================================
+   QUIZ RENDERING
+   ===================================== */
+function renderHomeDoctors() {
+  const container = document.getElementById("doctorList");
+  if (!container) return;
+  container.innerHTML = "";
+
+  for (const doc of DOCTOR_META) {
+    const p = getDoctorProgress(doc.key);
+    const pct = p.total > 0 ? Math.round((p.answered / p.total) * 100) : 0;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "doctor-card";
+    btn.dataset.docKey = doc.key;
+    btn.innerHTML = `
+      <div class="doctor-card-top">
+        <div>
+          <h3 class="doctor-name">${doc.nameAr}</h3>
+          <div class="doctor-en">${doc.nameEn}</div>
+        </div>
+        <span class="doctor-arrow" aria-hidden="true">←</span>
+      </div>
+      <div class="doctor-meta-row">
+        <span>${doc.lectures.length} محاضرات</span>
+        <span data-doc-progress="${doc.key}" dir="ltr">${p.answered}/${p.total} Questions</span>
+      </div>
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" data-doc-fill="${doc.key}" style="width: ${pct}%"></div>
+      </div>
+    `;
+    container.appendChild(btn);
+  }
+  updateHomeProgress();
+}
+
+function renderDoctorLectures(doc) {
+  const titleEl = document.getElementById("selectedDoctorTitle");
+  if (titleEl) {
+    titleEl.textContent = `${doc.nameAr} (${doc.nameEn})`;
+  }
+
+  const container = document.getElementById("lectureList");
+  if (!container) return;
+  container.innerHTML = "";
+
+  for (const lec of doc.lectures) {
+    const p = getLectureProgress(doc.key, lec.key);
+    const pct = p.total > 0 ? Math.round((p.answered / p.total) * 100) : 0;
+    const isCompleted = p.total > 0 && p.answered === p.total;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lecture-card";
+    btn.dataset.lecKey = lec.key;
+    btn.innerHTML = `
+      <div class="lecture-card-top">
+        <h3 class="lecture-title">${lec.title}</h3>
+        <div class="lecture-status-group">
+          <span class="completed-pill ${isCompleted ? "" : "hidden"}" data-lec-completed="${lec.key}">✓ Completed</span>
+          <span class="lecture-count" data-lec-progress="${lec.key}">${p.answered}/${p.total}</span>
+        </div>
+      </div>
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" data-lec-fill="${lec.key}" style="width: ${pct}%"></div>
+      </div>
+    `;
+    container.appendChild(btn);
+  }
+}
+
+function createFeedbackMarkup(q, isCorrect) {
+  const statusClass = isCorrect ? "is-correct" : "is-wrong";
+  const statusText = isCorrect ? "✓ Correct" : "✕ Incorrect";
+  const modelAnswerHtml = (q.type === "case" && q.modelAnswer)
+    ? `<div class="model-answer-box"><span class="model-answer-title">Model Answer</span>${escapeHtml(q.modelAnswer)}</div>`
+    : "";
+
+  return `
+    <div class="answer-feedback">
+      ${q.type === "mcq" ? `<div class="status-banner ${statusClass}">${statusText}</div>` : ""}
+      ${modelAnswerHtml}
+      <div class="explanation-box">${escapeHtml(q.explanation)}</div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderQuizFeed(docKey, lecKey) {
+  const feed = document.getElementById("quizFeed");
+  if (!feed) return;
+  feed.innerHTML = "";
+
+  const questions = getLectureQuestions(docKey, lecKey);
+
+  questions.forEach((q, idx) => {
+    const card = document.createElement("article");
+    card.className = "question-card";
+    card.dataset.questionId = q.id;
+    card.dataset.questionIndex = String(idx);
+
+    const saved = progressState[q.id];
+    const isAnswered = Boolean(saved && saved.answered === true);
+
+    const aiBadgeHtml = q.isAi
+      ? `<div class="ai-badge-row"><span class="ai-square-badge" aria-label="AI Generated Question">Ai</span></div>`
+      : "";
+
+    let bodyControlsHtml = "";
+    if (q.type === "mcq") {
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        let extraClass = "";
+        let iconHtml = "";
+        if (isAnswered) {
+          if (optIdx === q.correctAnswer) {
+            extraClass = "opt-correct";
+            iconHtml = `<span class="option-icon" aria-hidden="true">✓</span>`;
+          } else if (optIdx === saved.selectedAnswer) {
+            extraClass = "opt-wrong";
+            iconHtml = `<span class="option-icon" aria-hidden="true">✕</span>`;
+          }
+        }
+        return `
+          <button
+            type="button"
+            class="option-btn ${extraClass}"
+            data-option-index="${optIdx}"
+            ${isAnswered ? "disabled" : ""}
+          >
+            <span class="option-label">${escapeHtml(optText)}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }).join("");
+
+      bodyControlsHtml = `<div class="options-list">${optionsHtml}</div>`;
+    } else {
+      bodyControlsHtml = `
+        <button
+          type="button"
+          class="case-reveal-btn ${isAnswered ? "revealed" : ""}"
+          data-action="reveal-case"
+          ${isAnswered ? "disabled" : ""}
+        >
+          ${isAnswered ? "✓ تم عرض الإجابة النموذجية والتوضيح" : "إظهار الإجابة النموذجية والتوضيح"}
+        </button>
+      `;
+    }
+
+    let feedbackHtml = "";
+    if (isAnswered) {
+      const isCorrect = q.type === "mcq" ? (saved.selectedAnswer === q.correctAnswer) : true;
+      card.classList.add(isCorrect ? "answered-correct" : "answered-wrong");
+      feedbackHtml = createFeedbackMarkup(q, isCorrect);
+    }
+
+    card.innerHTML = `
+      <div class="question-header">
+        <span class="question-number">Question ${idx + 1}</span>
+      </div>
+      ${aiBadgeHtml}
+      <p class="question-text">${escapeHtml(q.question)}</p>
+      ${bodyControlsHtml}
+      ${feedbackHtml}
+    `;
+
+    feed.appendChild(card);
+  });
+}
+
+/* =====================================
+   ANSWER VALIDATION
+   ===================================== */
+function handleMcqSelection(card, q, selectedIndex) {
+  if (progressState[q.id] && progressState[q.id].answered === true) {
+    return;
+  }
+
+  const isCorrect = selectedIndex === q.correctAnswer;
+
+  progressState[q.id] = {
+    answered: true,
+    selectedAnswer: selectedIndex
+  };
+  saveProgress();
+
+  const optionBtns = card.querySelectorAll(".option-btn");
+  optionBtns.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.correctAnswer) {
+      btn.classList.add("opt-correct");
+      const icon = document.createElement("span");
+      icon.className = "option-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "✓";
+      btn.appendChild(icon);
+    } else if (idx === selectedIndex) {
+      btn.classList.add("opt-wrong");
+      const icon = document.createElement("span");
+      icon.className = "option-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "✕";
+      btn.appendChild(icon);
+    }
+  });
+
+  card.classList.add(isCorrect ? "answered-correct" : "answered-wrong");
+  card.insertAdjacentHTML("beforeend", createFeedbackMarkup(q, isCorrect));
+
+  playFeedbackSound(isCorrect);
+  updateProgressBar();
+  updateDoctorProgress();
+  updateHomeProgress();
+}
+
+function handleCaseReveal(card, q, btn) {
+  if (progressState[q.id] && progressState[q.id].answered === true) {
+    return;
+  }
+
+  progressState[q.id] = {
+    answered: true,
+    selectedAnswer: 0
+  };
+  saveProgress();
+
+  btn.disabled = true;
+  btn.classList.add("revealed");
+  btn.textContent = "✓ تم عرض الإجابة النموذجية والتوضيح";
+
+  card.classList.add("answered-correct");
+  card.insertAdjacentHTML("beforeend", createFeedbackMarkup(q, true));
+
+  playFeedbackSound(true);
+  updateProgressBar();
+  updateDoctorProgress();
+  updateHomeProgress();
+}
+
+/* =====================================
+   RESET PROGRESS
+   ===================================== */
+function resetLectureProgress(docKey, lecKey) {
+  const questions = getLectureQuestions(docKey, lecKey);
+  for (const q of questions) {
+    delete progressState[q.id];
+  }
+  saveProgress();
+
+  renderQuizFeed(docKey, lecKey);
+  updateProgressBar();
+  updateDoctorProgress();
+  updateHomeProgress();
+}
+
+/* =====================================
+   EVENT DELEGATION & INITIALIZATION
+   ===================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  loadProgress();
+  loadSoundPreference();
+  renderHomeDoctors();
+
+  // Pointer heart effect across page
+  document.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary === false) return;
+    spawnHeartParticles(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // Sound toggle
+  document.getElementById("soundToggleBtn").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    saveSoundPreference();
+    updateSoundButtonUI();
+    if (soundEnabled) {
+      playFeedbackSound(true);
+    }
+  });
+
+  // Level 1: Doctor card click delegation
+  document.getElementById("doctorList").addEventListener("click", (e) => {
+    const card = e.target.closest(".doctor-card");
+    if (!card) return;
+    navigateToDoctor(card.dataset.docKey);
+  });
+
+  // Level 2: Lecture card click delegation
+  document.getElementById("lectureList").addEventListener("click", (e) => {
+    const card = e.target.closest(".lecture-card");
+    if (!card || !currentDocKey) return;
+    navigateToLecture(currentDocKey, card.dataset.lecKey);
+  });
+
+  // Navigation buttons (Back & Home)
+  document.body.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("[data-action]");
+    if (!actionBtn) return;
+    const action = actionBtn.dataset.action;
+    if (action === "go-home") {
+      navigateToHome();
+    } else if (action === "go-back") {
+      if (currentDocKey) {
+        navigateToDoctor(currentDocKey);
+      } else {
+        navigateToHome();
+      }
+    }
+  });
+
+  // Level 3: Quiz Feed delegation (MCQ options & Case reveal)
+  document.getElementById("quizFeed").addEventListener("click", (e) => {
+    if (!currentDocKey || !currentLecKey) return;
+    const questions = getLectureQuestions(currentDocKey, currentLecKey);
+
+    const optBtn = e.target.closest(".option-btn");
+    if (optBtn && !optBtn.disabled) {
+      const card = optBtn.closest(".question-card");
+      if (!card) return;
+      const qIdx = Number(card.dataset.questionIndex);
+      const optIdx = Number(optBtn.dataset.optionIndex);
+      const q = questions[qIdx];
+      if (q && q.type === "mcq") {
+        handleMcqSelection(card, q, optIdx);
+      }
+      return;
+    }
+
+    const revealBtn = e.target.closest("[data-action='reveal-case']");
+    if (revealBtn && !revealBtn.disabled) {
+      const card = revealBtn.closest(".question-card");
+      if (!card) return;
+      const qIdx = Number(card.dataset.questionIndex);
+      const q = questions[qIdx];
+      if (q && q.type === "case") {
+        handleCaseReveal(card, q, revealBtn);
+      }
+    }
+  });
+
+  // Reset Confirmation Dialog
+  const resetDialog = document.getElementById("resetDialog");
+  const openResetBtn = document.getElementById("openResetDialogBtn");
+  const cancelResetBtn = document.getElementById("cancelResetBtn");
+  const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+  openResetBtn.addEventListener("click", () => {
+    if (typeof resetDialog.showModal === "function") {
+      resetDialog.showModal();
+    } else {
+      resetDialog.setAttribute("open", "");
+    }
+  });
+
+  cancelResetBtn.addEventListener("click", () => {
+    if (typeof resetDialog.close === "function") {
+      resetDialog.close();
+    } else {
+      resetDialog.removeAttribute("open");
+    }
+  });
+
+  confirmResetBtn.addEventListener("click", () => {
+    if (currentDocKey && currentLecKey) {
+      resetLectureProgress(currentDocKey, currentLecKey);
+    }
+    if (typeof resetDialog.close === "function") {
+      resetDialog.close();
+    } else {
+      resetDialog.removeAttribute("open");
+    }
+  });
+
+  resetDialog.addEventListener("click", (e) => {
+    if (e.target === resetDialog) {
+      resetDialog.close();
+    }
+  });
+});
+</script>
+</body>
+</html>
